@@ -9,7 +9,7 @@ La luce del passe, la lampada sotto cui il cuoco controlla ogni piatto, è l'uni
 - Nessun marchio leggibile.
 
 ## Sostituire una foto
-Ogni foto sta in `images/luce/` in due misure: `nome.webp` (lato lungo 1300–2200 px) e `nome-800.webp` (800 px di larghezza). Salvate i due file con lo stesso nome: non serve toccare il codice. Il punto da tenere visibile si regola con `fuoco` in `js/data.js`.
+Ogni foto sta in `images/luce/` in due misure: `nome.webp` (lato lungo 1300–2200 px) e `nome-800.webp`. Le foto di Esperienza, Gallery, Prenotazioni e Contatti hanno anche `nome-1200.webp`. Salvate tutti i file con lo stesso nome: non serve toccare il codice. Il punto da tenere visibile si regola con `fuoco` in `js/data.js`.
 
 | File | Uso | Formato | Ricerca su Artlist |
 |---|---|---|---|
@@ -29,9 +29,10 @@ Ogni foto sta in `images/luce/` in due misure: `nome.webp` (lato lungo 1300–22
 | nav-* | Navigazione | verticale | kitchen night, dark table |
 
 ## Provenienza
-Da Unsplash (licenza gratuita, uso commerciale consentito). Le foto sono illustrative: prima di aprire il ristorante vanno sostituite con i piatti veri.
+Tutte da Unsplash ([licenza](https://unsplash.com/license)) o Pexels ([licenza](https://www.pexels.com/license/)): uso commerciale e modifiche consentiti, credito facoltativo. Verificate il 29 dicembre 2026. Le foto sono illustrative: prima di aprire il ristorante vanno sostituite con i piatti veri.
 
-Indirizzo del file: `https://images.unsplash.com/photo-ID`
+### Foto usate dal sito
+Da Unsplash. Indirizzo del file: `https://images.unsplash.com/photo-ID`
 
 | File | ID Unsplash |
 |---|---|
@@ -46,7 +47,7 @@ Indirizzo del file: `https://images.unsplash.com/photo-ID`
 | tartufi | 1601170022284-3a8b1eedf844 |
 | d1 | 1798109578291-ce966ae29bb8 |
 | d2 | 1798437803605-faf4433717bc |
-| d3 |  | 1550411294-b06aa02d4361 |
+| d3 | 1550411294-b06aa02d4361 |
 | d5 | 1628885363743-fbf9c98d4196 |
 | d7 | 1794867887260-8360fcc59794 |
 | d9 | 1622619314592-51c47342dc74 |
@@ -72,6 +73,7 @@ Indirizzo del file: `https://images.unsplash.com/photo-ID`
 | etichetta | 1761095596627-a9ec41ed313b |
 | g-tavola | 1797677271219-ddfd6fe66eb3 |
 | g-calici | 1737904942495-8612f6b923a6 |
+| g-battuta | 1798437803016-2edd19ea92c4 |
 | g-brace | 1692197275441-40c874f40385 |
 | g-mani | 1746494557235-9e99f3193101 |
 | g-pasta | 1593114630390-e35acaa7d7d6 |
@@ -87,5 +89,51 @@ Indirizzo del file: `https://images.unsplash.com/photo-ID`
 
 d6: Tuan Nguyen, https://unsplash.com/photos/1mZxf4PIYU4
 
-**d4 (risotto) e d8 (guancia)** erano già nel progetto: licenza sconosciuta, da verificare o sostituire prima di pubblicare.
- Dalla foto `sale` è stato tolto un marchio sulla maglia.
+Da Pexels:
+
+| File | Autore | Fonte |
+|---|---|---|
+| d4 | Nadin Sh | [Pexels 22711495](https://www.pexels.com/photo/delicious-risotto-on-plate-22711495/) |
+| d8 | Change C.C | [Pexels 29259652](https://www.pexels.com/photo/elegant-gourmet-dish-on-marble-table-29259652/) |
+
+Dalla foto `sale` è stato tolto un marchio sulla maglia.
+
+### Foto conservate ma non usate da nessuna pagina
+
+| File | Autore | Fonte |
+|---|---|---|
+| d4.jpg, piatti/primi, carta/risotto | Nadin Sh | [Pexels 22711495](https://www.pexels.com/photo/delicious-risotto-on-plate-22711495/) |
+| hero.jpg, piatti/hero, carta/guancia | Change C.C | [Pexels 29259652](https://www.pexels.com/photo/elegant-gourmet-dish-on-marble-table-29259652/) |
+| d10.jpg, piatti/dolci | Change C.C | [Pexels 24186307](https://www.pexels.com/photo/piece-of-cake-served-in-a-restaurant-24186307/) |
+| cantina.jpg | Betül Batmaz | [Pexels 39654531](https://www.pexels.com/photo/elegant-wine-cellar-with-bottles-displayed-39654531/) |
+| cucina.jpg | Paolo Botio | [Pexels 19553654](https://www.pexels.com/photo/people-working-in-a-restaurant-kitchen-19553654/) |
+| gesto.jpg | cottonbro studio | [Pexels 4057738](https://www.pexels.com/photo/food-hand-texture-pasta-4057738/) |
+| materia.jpg | Ron Lach | [Pexels 10048321](https://www.pexels.com/photo/necessary-ingredients-in-italian-cuisine-10048321/) |
+| tavola.jpg | Valeria Boltneva | [Pexels 29962487](https://www.pexels.com/photo/elegant-restaurant-interior-with-dinner-setup-29962487/) |
+| sala.jpg | Matheus Bertelli | [Pexels 17294692](https://www.pexels.com/photo/tables-and-chairs-in-restaurant-at-night-17294692/) |
+| piatti/antipasti | Rachel Claire | [Pexels 5865275](https://www.pexels.com/photo/gourmet-on-a-black-earthenware-5865275/) |
+| piatti/secondi | Ludwig Kwan | [Pexels 29799014](https://www.pexels.com/photo/gourmet-duck-breast-plated-elegantly-29799014/) |
+| home/ricci | Cyril | [Unsplash](https://unsplash.com/photos/ipv_d3OkDhY) |
+| home/sala | Fabio Sangregorio | [Unsplash](https://unsplash.com/photos/clear-wine-glasses-on-table-ARIBGQwxwwc) |
+| home/antipasti | Nima Naseri | [Unsplash](https://unsplash.com/photos/a-plate-with-a-piece-of-food-on-top-of-it-BeCKtW3EHb8) |
+| home/primi | Luna Hu | [Unsplash](https://unsplash.com/photos/a-white-plate-topped-with-food-on-top-of-a-table-7TaFlRyAhSQ) |
+| home/secondi | Nima Naseri | [Unsplash](https://unsplash.com/photos/a-white-plate-topped-with-fish-and-vegetables-RAUGKcReU8A) |
+| home/dolci | Miles Vanderlooven | [Unsplash](https://unsplash.com/photos/1qblSKCRRT4) |
+| home/salsa | Urban Gyllström | [Unsplash](https://unsplash.com/photos/chef-pouring-sauce-over-plated-steak-MaWMfm-HCqQ) |
+| home/mani | Alfonso Betancourt | [Unsplash](https://unsplash.com/photos/chef-carefully-plating-a-gourmet-dish-with-tweezers-q4nWGwVM2Vk) |
+| home/notte | Andreas Conrad | [Unsplash](https://unsplash.com/photos/restaurant-table-set-for-dinner-cuN1Ad15-4I) |
+| carta/capesante | Andreas Conrad | [Unsplash](https://unsplash.com/photos/seared-scallops-with-orange-in-shell-e9ePL2EI1OU) |
+| carta/battuta | Andreas Conrad | [Unsplash](https://unsplash.com/photos/beef-tartare-with-cream-and-olives-8985mHRHi2w) |
+| carta/carciofo | Anastasiya Badun | [Unsplash](https://unsplash.com/photos/FYMn8tSWat4) |
+| carta/ravioli | Yoav Aziz | [Unsplash](https://unsplash.com/photos/yellow-fruit-on-white-round-plate-EGRJe6BHG9I) |
+| carta/ricci | Tuan Nguyen | [Unsplash](https://unsplash.com/photos/1mZxf4PIYU4) |
+| carta/branzino | Inc inductgroup | [Unsplash](https://unsplash.com/photos/EQAiIDwWips) |
+| carta/cavolfiore | Alexandra Tran | [Unsplash](https://unsplash.com/photos/brown-and-white-food-on-blue-ceramic-plate-zv9UJYF209M) |
+| carta/tiramisu | Jay | [Unsplash](https://unsplash.com/photos/Rjc0kwgs1ps) |
+| carta/cioccolato | Andreas Conrad | [Unsplash](https://unsplash.com/photos/small-chocolate-cake-on-white-plate-6YioVSqMj3c) |
+| carta/pera | khloe arledge | [Unsplash](https://unsplash.com/photos/gHIABZ6roh0) |
+| carta/atto-1 | iMattSmart | [Unsplash](https://unsplash.com/photos/cooked-food-on-white-ceramic-plate-uO4R-Xn3KwE) |
+| carta/atto-2 | Tommaso Ubezio | [Unsplash](https://unsplash.com/photos/risotto-with-bacon-on-restaurant-plate-7S0xwgyu7pI) |
+| carta/atto-3 | charlesdeluvio | [Unsplash](https://unsplash.com/photos/plate-of-ravioli-on-a-marble-table-hQckRlItq4c) |
+| carta/atto-4 | Nima Naseri | [Unsplash](https://unsplash.com/photos/a-person-pouring-sauce-on-a-plate-of-food-AqAyU5YAAyQ) |
+| carta/atto-5 | mediha ekici | [Unsplash](https://unsplash.com/photos/v5m_Dm7BQ_c) |

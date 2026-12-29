@@ -330,6 +330,8 @@ html:not(.giu) .tabs { top: var(--testata); }
 .soglia h1 { position: absolute; inset: calc(var(--testata) + 3vh) var(--lato) 6.4rem; display: flex; flex-direction: column; justify-content: space-between; font-size: min(10.6vw, 22svh); line-height: 1; letter-spacing: -.02em; }
 .soglia .luce::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--nero); opacity: .22; }
 .soglia h1 { z-index: 2; }
+.soglia h1 a { text-decoration: none; transition: opacity .5s; }
+.soglia h1:has(a:hover) a:not(:hover) { opacity: .42; }
 .soglia h1 span:nth-child(2) { margin-left: 5vw; }
 .soglia h1 span:nth-child(3) { align-self: flex-end; }
 .parola { font-size: clamp(4rem, 14.6vw, 18rem); line-height: .95; letter-spacing: -.02em; }
@@ -431,6 +433,13 @@ html:not(.giu) .tabs { top: var(--testata); }
 .stato { font: 400 clamp(1.3rem, 1.7vw, 1.9rem)/1.35 var(--titoli); min-height: 2.7em; }
 .modulo .nota { color: var(--terra); max-width: 30rem; }
 
+.prima-di { background: var(--sabbia); overflow: clip; }
+.prima-di .luce { grid-column: 6 / 13; grid-row: 1 / 4; height: min(50vw, 92vh); }
+.prima-di h2 { grid-column: 1 / 6; padding: clamp(3rem, 5vw, 6rem) 0 0 var(--lato); font-size: clamp(3.4rem, 7.6vw, 9.4rem); line-height: 1; letter-spacing: -.02em; }
+.prima-di .voce { grid-column: 1 / 6; align-self: end; padding: 2rem 2vw 1.6rem var(--lato); }
+.prima-di .scelta { grid-column: 1 / 6; padding: 0 2vw clamp(3rem, 5vw, 6rem) var(--lato); }
+.prima-di .scelta > span { display: block; padding-bottom: .6rem; }
+
 /* CONTATTI */
 .dove { min-height: 100svh; }
 .dove .porta { grid-column: 1 / 6; grid-row: 1 / 3; height: 100%; min-height: 100svh; }
@@ -497,6 +506,10 @@ html:not(.giu) .tabs { top: var(--testata); }
   .prenota .modulo { grid-column: 1 / 13; padding: 2.4rem var(--lato) 6rem; }
   .prenota h1 { font-size: clamp(3.4rem, 17vw, 8rem); }
 
+  .prima-di .luce { grid-column: 2 / 13; grid-row: 1; height: 78vw; }
+  .prima-di h2 { grid-column: 1 / 13; padding-top: 1.6rem; font-size: clamp(3.2rem, 16vw, 8rem); }
+  .prima-di .voce, .prima-di .scelta { grid-column: 1 / 13; padding-right: var(--lato); }
+  .prima-di .voce { padding-top: 1.4rem; }
   .dove h1 { grid-column: 1 / 13; grid-row: 1; padding: calc(var(--testata) + 1.6rem) var(--lato) 1.8rem; font-size: clamp(4rem, 20.5vw, 10rem); }
   .dove .porta { grid-column: 3 / 13; grid-row: 2; min-height: 0; height: auto; aspect-ratio: 4 / 5; }
   .dove .testo { grid-column: 1 / 13; padding: 2.6rem var(--lato) 4.5rem; }

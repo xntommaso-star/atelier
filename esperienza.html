@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
 <style>@view-transition { navigation: auto; }</style>
 <link rel="stylesheet" href="css/atelier.css">
-<link rel="preload" as="image" type="image/webp" href="images/luce/soglia.webp" imagesrcset="images/luce/soglia-800.webp 800w, images/luce/soglia.webp 2200w" imagesizes="100vw">
+<link rel="preload" as="image" type="image/webp" href="images/luce/soglia.webp" imagesrcset="images/luce/soglia-800.webp 800w, images/luce/soglia-1200.webp 1200w, images/luce/soglia.webp 2200w" imagesizes="100vw">
 <script src="js/data.js" defer></script>
 <script src="js/atelier.js" defer></script>
 </head>
@@ -38,40 +38,40 @@
 
 <main id="contenuto">
 <section class="soglia" data-tono-sezione="velo">
-  <figure class="scena luce"><img src="images/luce/soglia.webp" srcset="images/luce/soglia-800.webp 800w, images/luce/soglia.webp 2200w" sizes="100vw" width="2200" height="1461" alt="La sala in penombra, con una persona di servizio sulla soglia" style="--fuoco: 50% 45%" fetchpriority="high"></figure>
-  <h1><span style="--i: 0">Materia,</span> <span style="--i: 1">gesto,</span> <span style="--i: 2">tempo</span></h1>
+  <figure class="scena luce"><img src="images/luce/soglia.webp" srcset="images/luce/soglia-800.webp 800w, images/luce/soglia-1200.webp 1200w, images/luce/soglia.webp 2200w" sizes="100vw" width="2200" height="1461" alt="La sala in penombra, con una persona di servizio sulla soglia" style="--fuoco: 50% 45%" fetchpriority="high"></figure>
+  <h1><span style="--i: 0"><a href="#capitolo-materia">Materia,</a></span> <span style="--i: 1"><a href="#capitolo-gesto">gesto,</a></span> <span style="--i: 2"><a href="#capitolo-tempo">tempo</a></span></h1>
 </section>
 
-<section class="materia griglia" data-tono-sezione="chiaro" aria-labelledby="materia">
+<section class="materia griglia" id="capitolo-materia" data-tono-sezione="chiaro" aria-labelledby="materia">
   <h2 class="parola sale" id="materia">La materia</h2>
   <p class="voce sale">Partiamo dall’ingrediente e gli lasciamo spazio. Ogni piatto nasce da pochi elementi, scelti secondo stagione e lavorati con pazienza.</p>
-  <figure class="entra luce"><img src="images/luce/pere.webp" srcset="images/luce/pere-800.webp 800w, images/luce/pere.webp 2000w" sizes="(max-width: 900px) 92vw, 58vw" width="2000" height="1334" alt="Tre pere su un tavolo di legno, su fondo nero" style="--fuoco: 42% 60%" loading="lazy"></figure>
+  <figure class="entra luce"><img src="images/luce/pere.webp" srcset="images/luce/pere-800.webp 800w, images/luce/pere-1200.webp 1200w, images/luce/pere.webp 2000w" sizes="(max-width: 900px) 92vw, 58vw" width="2000" height="1334" alt="Tre pere su un tavolo di legno, su fondo nero" style="--fuoco: 42% 60%" loading="lazy"></figure>
 </section>
 
-<section class="lavoro griglia" data-tono-sezione="scuro" aria-labelledby="gesto">
+<section class="lavoro griglia" id="capitolo-gesto" data-tono-sezione="scuro" aria-labelledby="gesto">
   <h2 class="parola" id="gesto">Il gesto</h2>
   <ol>
-    <li><figure class="entra luce"><img src="images/luce/passe.webp" srcset="images/luce/passe-800.webp 800w, images/luce/passe.webp 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="1400" height="2100" alt="Lo chef al lavoro, visto oltre le lampade della cucina" style="--fuoco: 50% 38%" loading="lazy"></figure>
+    <li><figure class="entra luce"><img src="images/luce/passe.webp" srcset="images/luce/passe-800.webp 800w, images/luce/passe-1200.webp 1200w, images/luce/passe.webp 1400w" sizes="(max-width: 900px) 100vw, 50vw" width="1400" height="2100" alt="Lo chef al lavoro, visto oltre le lampade della cucina" style="--fuoco: 50% 38%" loading="lazy"></figure>
       <p class="voce sale">Lo chef lavora in silenzio. Assaggia, corregge, ricomincia.</p></li>
-    <li><figure class="entra luce"><img src="images/luce/finitura.webp" srcset="images/luce/finitura-800.webp 800w, images/luce/finitura.webp 1400w" sizes="(max-width: 900px) 82vw, 36vw" width="1400" height="2100" alt="Una mano completa il piatto con due cucchiai" style="--fuoco: 50% 50%" loading="lazy"></figure>
+    <li><figure class="entra luce"><img src="images/luce/finitura.webp" srcset="images/luce/finitura-800.webp 800w, images/luce/finitura-1200.webp 1200w, images/luce/finitura.webp 1400w" sizes="(max-width: 900px) 82vw, 36vw" width="1400" height="2100" alt="Una mano completa il piatto con due cucchiai" style="--fuoco: 50% 50%" loading="lazy"></figure>
       <p class="voce sale">Gesti precisi e preparazioni curate.</p></li>
-    <li><figure class="entra luce"><img src="images/luce/lampada.webp" srcset="images/luce/lampada-800.webp 800w, images/luce/lampada.webp 1400w" sizes="(max-width: 900px) 88vw, 42vw" width="1400" height="2100" alt="Un piatto pronto sotto la lampada di rame del passe" style="--fuoco: 40% 60%" loading="lazy"></figure>
+    <li><figure class="entra luce"><img src="images/luce/lampada.webp" srcset="images/luce/lampada-800.webp 800w, images/luce/lampada-1200.webp 1200w, images/luce/lampada.webp 1400w" sizes="(max-width: 900px) 88vw, 42vw" width="1400" height="2100" alt="Un piatto pronto sotto la lampada di rame del passe" style="--fuoco: 40% 60%" loading="lazy"></figure>
       <p class="voce sale">Prima di uscire, ogni piatto si ferma sotto la lampada. Un ultimo sguardo, poi la sala.</p></li>
   </ol>
 </section>
 
-<section class="tempo griglia" data-tono-sezione="sabbia" aria-labelledby="tempo">
-  <figure class="sala entra luce"><img src="images/luce/lumi.webp" srcset="images/luce/lumi-800.webp 800w, images/luce/lumi.webp 2200w" sizes="100vw" width="2200" height="1468" alt="Tavoli con tovaglie bianche e piccole lampade accese" style="--fuoco: 50% 62%" loading="lazy"></figure>
+<section class="tempo griglia" id="capitolo-tempo" data-tono-sezione="sabbia" aria-labelledby="tempo">
+  <figure class="sala entra luce"><img src="images/luce/lumi.webp" srcset="images/luce/lumi-800.webp 800w, images/luce/lumi-1200.webp 1200w, images/luce/lumi.webp 2200w" sizes="100vw" width="2200" height="1468" alt="Tavoli con tovaglie bianche e piccole lampade accese" style="--fuoco: 50% 62%" loading="lazy"></figure>
   <h2 class="parola sale" id="tempo">Il tempo</h2>
   <div class="t-sala sale"><h3>La sala</h3><p>Luce soffusa e tavoli distanziati, per conversare con calma.</p></div>
-  <figure class="servizio entra luce"><img src="images/luce/servizio.webp" srcset="images/luce/servizio-800.webp 800w, images/luce/servizio.webp 1400w" sizes="(max-width: 900px) 84vw, 42vw" width="1400" height="2098" alt="Un cameriere apparecchia un lungo tavolo sotto una lampada" style="--fuoco: 45% 60%" loading="lazy"></figure>
+  <figure class="servizio entra luce"><img src="images/luce/servizio.webp" srcset="images/luce/servizio-800.webp 800w, images/luce/servizio-1200.webp 1200w, images/luce/servizio.webp 1400w" sizes="(max-width: 900px) 84vw, 42vw" width="1400" height="2098" alt="Un cameriere apparecchia un lungo tavolo sotto una lampada" style="--fuoco: 45% 60%" loading="lazy"></figure>
   <div class="t-servizio sale"><h3>Il servizio</h3><p class="voce">Presente quando serve, invisibile quando conversate.</p></div>
 </section>
 
 <section class="calici griglia" data-tono-sezione="scuro" aria-labelledby="cantina">
-  <figure class="parete entra luce"><img src="images/luce/bottiglie.webp" srcset="images/luce/bottiglie-800.webp 800w, images/luce/bottiglie.webp 2000w" sizes="100vw" width="2000" height="2666" alt="Bottiglie coricate sugli scaffali della cantina" style="--fuoco: 50% 45%" loading="lazy"></figure>
-  <figure class="mano entra luce"><img src="images/luce/etichetta.webp" srcset="images/luce/etichetta-800.webp 800w, images/luce/etichetta.webp 1400w" sizes="(max-width: 900px) 75vw, 34vw" width="1400" height="2100" alt="Due mani presentano una bottiglia" style="--fuoco: 50% 45%" loading="lazy"></figure>
-  <div class="testo sale"><h3 id="cantina">La cantina</h3><p class="voce">Etichette italiane da abbinare al percorso. Un calice per ogni atto, o una sola bottiglia per tutta la sera.</p></div>
+  <figure class="parete entra luce"><img src="images/luce/bottiglie.webp" srcset="images/luce/bottiglie-800.webp 800w, images/luce/bottiglie-1200.webp 1200w, images/luce/bottiglie.webp 2000w" sizes="100vw" width="2000" height="2666" alt="Bottiglie coricate sugli scaffali della cantina" style="--fuoco: 50% 45%" loading="lazy"></figure>
+  <figure class="mano entra luce"><img src="images/luce/etichetta.webp" srcset="images/luce/etichetta-800.webp 800w, images/luce/etichetta-1200.webp 1200w, images/luce/etichetta.webp 1400w" sizes="(max-width: 900px) 75vw, 34vw" width="1400" height="2100" alt="Due mani presentano una bottiglia" style="--fuoco: 50% 45%" loading="lazy"></figure>
+  <div class="testo sale"><h3 id="cantina">La cantina</h3><p class="voce">Etichette italiane da abbinare al percorso.</p></div>
 </section>
 
 <section class="commiato su-chiaro" data-tono-sezione="chiaro">
