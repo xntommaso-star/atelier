@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La carta | ATELIER</title>
+<meta name="description" content="La carta di ATELIER: antipasti, primi, secondi, dolci e la degustazione in cinque atti.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230c0b0a' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' text-anchor='middle' fill='%23f2ede3'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="stylesheet" href="css/atelier.css">
+<script src="js/data.js" defer></script>
+<script src="js/atelier.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="top" data-tono="chiaro">
+  <button class="apri" type="button" aria-haspopup="dialog" aria-expanded="false">Menu</button>
+  <a class="logo" href="index.html">ATELIER</a>
+  <a class="filo" href="prenotazioni.html">Prenota</a>
+</header>
+<dialog class="indice" aria-label="Navigazione">
+  <button class="chiudi" type="button">Chiudi</button>
+  <nav aria-label="Principale">
+      <a href="index.html">Home</a>
+      <a href="menu.html" aria-current="page">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="prenotazioni.html">Prenotazioni</a>
+      <a href="contatti.html">Contatti</a>
+  </nav>
+  <div class="vista" aria-hidden="true"></div>
+</dialog>
+
+<main id="contenuto">
+<header class="frontespizio griglia" data-tono-sezione="chiaro">
+  <h1>La carta</h1>
+  <p class="premessa">Per allergie e intolleranze confermate gli ingredienti con il personale.</p>
+  <figure class="entra luce"><img src="images/luce/tartufi.webp" srcset="images/luce/tartufi-800.webp 800w, images/luce/tartufi.webp 2200w" sizes="(max-width: 900px) 92vw, 92vw" width="2200" height="1467" alt="Tartufi bianchi su marmo scuro" style="--fuoco: 50% 55%" fetchpriority="high"></figure>
+</header>
+<nav class="tabs" aria-label="Portate"></nav>
+<div id="carta"><noscript><p>Per leggere la carta attivate JavaScript.</p></noscript></div>
+<section class="degustazione" id="degustazione" data-tono-sezione="scuro" aria-labelledby="atti-titolo">
+  <div class="prologo griglia">
+    <h2 id="atti-titolo" data-atti-titolo>Degustazione</h2>
+    <p data-atti-prezzo></p>
+  </div>
+  <ol id="atti"></ol>
+  <div class="epilogo">
+    <p>Menu di esempio, fotografie illustrative.</p>
+    <a class="azione" href="prenotazioni.html">Prenota la degustazione</a>
+  </div>
+</section>
+</main>
+
+<footer class="fondo" data-tono-sezione="scuro">
+  <div class="griglia">
+    <address data-recapiti></address>
+    <div class="orario" data-orari></div>
+    <nav aria-label="Piè di pagina">
+      <a href="index.html">Home</a>
+      <a href="menu.html" aria-current="page">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="prenotazioni.html">Prenotazioni</a>
+      <a href="contatti.html">Contatti</a>
+    </nav>
+  </div>
+  <p class="lampada" data-nome="ATELIER" aria-hidden="true">ATELIER</p>
+  <small>Sito dimostrativo, recapiti di esempio. © 2026 ATELIER</small>
+</footer>
+
+<button class="chat-open" type="button" aria-expanded="false" aria-controls="chat">Domande?</button>
+<aside id="chat" hidden aria-label="Assistente a risposte predefinite">
+  <header><strong>Risposte rapide</strong><button type="button" class="chat-close">Chiudi</button></header>
+  <div class="log" role="log"></div>
+  <div class="quick"><button type="button">Menu</button><button type="button">Orari</button><button type="button">Prenotazioni</button></div>
+  <form class="ask"><input aria-label="La vostra domanda" placeholder="Scrivete una domanda"><button>Invia</button></form>
+</aside>
+</body>
+</html>

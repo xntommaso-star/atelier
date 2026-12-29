@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contatti | ATELIER</title>
+<meta name="description" content="Indirizzo, orari e recapiti di ATELIER (esempio).">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230c0b0a' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' text-anchor='middle' fill='%23f2ede3'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="stylesheet" href="css/atelier.css">
+<link rel="preload" as="image" type="image/webp" href="images/luce/porta.webp" imagesrcset="images/luce/porta-800.webp 800w, images/luce/porta.webp 1500w" imagesizes="(max-width: 900px) 84vw, 42vw">
+<script src="js/data.js" defer></script>
+<script src="js/atelier.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="top" data-tono="chiaro">
+  <button class="apri" type="button" aria-haspopup="dialog" aria-expanded="false">Menu</button>
+  <a class="logo" href="index.html">ATELIER</a>
+  <a class="filo" href="prenotazioni.html">Prenota</a>
+</header>
+<dialog class="indice" aria-label="Navigazione">
+  <button class="chiudi" type="button">Chiudi</button>
+  <nav aria-label="Principale">
+      <a href="index.html">Home</a>
+      <a href="menu.html">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="prenotazioni.html">Prenotazioni</a>
+      <a href="contatti.html" aria-current="page">Contatti</a>
+  </nav>
+  <div class="vista" aria-hidden="true"></div>
+</dialog>
+
+<main id="contenuto">
+<section class="dove griglia" data-tono-sezione="chiaro">
+  <h1>Dove trovarci</h1>
+  <figure class="porta entra luce"><img src="images/luce/porta.webp" srcset="images/luce/porta-800.webp 800w, images/luce/porta.webp 1500w" sizes="(max-width: 900px) 84vw, 42vw" width="1500" height="1999" alt="Un portone verde illuminato da una sola lampada, di notte" style="--fuoco: 50% 45%" fetchpriority="high"></figure>
+  <div class="testo su-chiaro">
+    <address data-recapiti></address>
+    <div class="orario" data-orari></div>
+    <p><a class="azione" href="prenotazioni.html">Prenota un tavolo</a></p>
+    <p class="avviso">Recapiti di esempio.</p>
+  </div>
+</section>
+<section class="mappa" data-tono-sezione="scuro" role="img" aria-label="Mappa illustrativa, non indica un luogo reale">
+  <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="alone" gradientUnits="userSpaceOnUse" cx="800" cy="450" r="430"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#b0b0b0"/><stop offset="1" stop-color="#000"/></radialGradient>
+      <mask id="luce-mappa"><path fill="url(#alone)" d="M0 0h1600v900H0z"/></mask>
+      <g id="strade"><path stroke-width="1.6" d="M-300 -20L-166 920M-200 -20L-54 920M-100 -20L58 920M0 -20L170 920M100 -20L282 920M200 -20L394 920M300 -20L506 920M371 -20L548 920M471 -20L660 920M571 -20L772 920M671 -20L843 920M742 -20L926 920M842 -20L1038 920M942 -20L1150 920M1013 -20L1192 920M1113 -20L1304 920M1213 -20L1416 920M1313 -20L1487 920M1384 -20L1570 920M1484 -20L1682 920M1584 -20L1794 920M1684 -20L1865 920M1755 -20L1948 920M-20 70L1620 -80M-20 166L1620 26M-20 262L1620 132M-20 335L1620 215M-20 431L1620 284M-20 527L1620 390M-20 600L1620 473M-20 696L1620 579M-20 792L1620 648M-20 865L1620 731M-20 961L1620 837"/><path stroke-width="7" d="M-20 742C340 640 520 560 800 450S1290 210 1620 120"/><path stroke-width="3" d="M430 -20C470 210 610 330 800 450S1130 700 1180 920"/><circle cx="800" cy="450" r="24" stroke-width="2.5"/></g>
+    </defs>
+    <use class="strade buie" href="#strade"/>
+    <g mask="url(#luce-mappa)"><use class="strade accese" href="#strade"/></g>
+    <circle cx="800" cy="450" r="9" fill="#f2ede3"/>
+  </svg>
+  <strong>ATELIER</strong>
+  <small>Mappa illustrativa</small>
+</section>
+</main>
+
+<footer class="fondo" data-tono-sezione="scuro">
+  <div class="griglia">
+    <address data-recapiti></address>
+    <div class="orario" data-orari></div>
+    <nav aria-label="Piè di pagina">
+      <a href="index.html">Home</a>
+      <a href="menu.html">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="prenotazioni.html">Prenotazioni</a>
+      <a href="contatti.html" aria-current="page">Contatti</a>
+    </nav>
+  </div>
+  <p class="lampada" data-nome="ATELIER" aria-hidden="true">ATELIER</p>
+  <small>Sito dimostrativo, recapiti di esempio. © 2026 ATELIER</small>
+</footer>
+
+<button class="chat-open" type="button" aria-expanded="false" aria-controls="chat">Domande?</button>
+<aside id="chat" hidden aria-label="Assistente a risposte predefinite">
+  <header><strong>Risposte rapide</strong><button type="button" class="chat-close">Chiudi</button></header>
+  <div class="log" role="log"></div>
+  <div class="quick"><button type="button">Menu</button><button type="button">Orari</button><button type="button">Prenotazioni</button></div>
+  <form class="ask"><input aria-label="La vostra domanda" placeholder="Scrivete una domanda"><button>Invia</button></form>
+</aside>
+</body>
+</html>

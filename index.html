@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATELIER | Cucina italiana contemporanea</title>
+<meta name="description" content="ATELIER, sito dimostrativo di un ristorante italiano di alta cucina: la carta, la degustazione in cinque atti e le prenotazioni.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230c0b0a' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' text-anchor='middle' fill='%23f2ede3'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="stylesheet" href="css/atelier.css">
+<link rel="preload" as="image" type="image/webp" href="images/luce/salsa.webp" imagesrcset="images/luce/salsa-800.webp 800w, images/luce/salsa.webp 2200w" imagesizes="100vw">
+<script src="js/data.js" defer></script>
+<script src="js/atelier.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="top" data-tono="foto">
+  <button class="apri" type="button" aria-haspopup="dialog" aria-expanded="false">Menu</button>
+  <a class="logo" href="index.html">ATELIER</a>
+  <a class="filo" href="prenotazioni.html">Prenota</a>
+</header>
+<dialog class="indice" aria-label="Navigazione">
+  <button class="chiudi" type="button">Chiudi</button>
+  <nav aria-label="Principale">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="menu.html">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="prenotazioni.html">Prenotazioni</a>
+      <a href="contatti.html">Contatti</a>
+  </nav>
+  <div class="vista" aria-hidden="true"></div>
+</dialog>
+
+<main id="contenuto">
+<section class="apertura" data-tono-sezione="foto">
+  <figure class="scena luce"><img src="images/luce/salsa.webp" srcset="images/luce/salsa-800.webp 800w, images/luce/salsa.webp 2200w" sizes="100vw" width="2200" height="2200" alt="Una mano versa la salsa sul piatto, nella cucina in penombra" fetchpriority="high"></figure>
+  <h1>ATELIER</h1>
+  <div class="motto">
+    <p>Pochi elementi.<br>Molta pazienza.</p>
+    <a class="filo" href="menu.html">Leggi la carta</a>
+  </div>
+</section>
+
+<div class="corpo" data-tono-sezione="chiaro">
+<section class="filosofia griglia" aria-label="La nostra cucina">
+  <p class="dichiarazione">Partiamo dall’ingrediente e gli lasciamo spazio. Ogni piatto nasce da pochi elementi, scelti secondo stagione e lavorati con pazienza.</p>
+  <figure class="uno entra luce"><img src="images/luce/carciofo.webp" srcset="images/luce/carciofo-800.webp 800w, images/luce/carciofo.webp 1200w" sizes="(max-width: 900px) 84vw, 42vw" width="1200" height="1800" alt="Un carciofo in piena luce su fondo verde scuro" loading="lazy"></figure>
+  <p class="rimando sale"><a class="filo" href="esperienza.html">L’esperienza</a></p>
+  <figure class="due entra luce"><img src="images/luce/farina.webp" srcset="images/luce/farina-800.webp 800w, images/luce/farina.webp 1200w" sizes="(max-width: 900px) 60vw, 34vw" width="1200" height="1800" alt="Mani che setacciano la farina in una ciotola" loading="lazy"></figure>
+</section>
+
+<section class="gesto griglia" data-tono-sezione="scuro">
+  <figure class="entra luce"><img src="images/luce/sale.webp" srcset="images/luce/sale-800.webp 800w, images/luce/sale.webp 1600w" sizes="(max-width: 900px) 100vw, 60vw" width="1600" height="2400" alt="Un cuoco aggiunge il sale, illuminato da una sola luce" loading="lazy"></figure>
+  <div class="testo sale"><h2>In cucina, gesti precisi e preparazioni curate.</h2></div>
+</section>
+
+<section class="assaggio griglia su-chiaro" data-tono-sezione="sabbia" aria-labelledby="degustazione-titolo">
+  <figure class="entra luce"><img src="images/luce/uovo.webp" srcset="images/luce/uovo-800.webp 800w, images/luce/uovo.webp 2000w" sizes="(max-width: 900px) 92vw, 84vw" width="2000" height="1333" alt="Un uovo morbido con caviale in una crema chiara, visto da vicino" style="--fuoco: 50% 55%" loading="lazy"></figure>
+  <h2 id="degustazione-titolo" data-atti-titolo>Degustazione</h2>
+  <p class="atti sale" data-atti></p>
+  <div class="patto sale">
+    <p data-atti-prezzo></p>
+    <a class="azione" href="menu.html#degustazione">Scopri la degustazione</a>
+  </div>
+</section>
+
+<section class="stanze griglia" data-tono-sezione="chiaro" aria-label="La sala e la cantina">
+  <figure class="sala entra luce"><img src="images/luce/sala.webp" srcset="images/luce/sala-800.webp 800w, images/luce/sala.webp 1800w" sizes="(max-width: 900px) 100vw, 75vw" width="1800" height="1200" alt="La sala con pareti in legno, divani in pelle e luci basse" loading="lazy"></figure>
+  <div class="t-sala sale"><h2>La sala</h2><p>Luce soffusa e tavoli distanziati, per conversare con calma.</p><a class="filo" href="gallery.html">Guarda la gallery</a></div>
+  <div class="t-cantina sale"><h2>La cantina</h2><p>Etichette italiane da abbinare al percorso.</p></div>
+  <figure class="cantina entra luce"><img src="images/luce/cantina.webp" srcset="images/luce/cantina-800.webp 800w, images/luce/cantina.webp 1300w" sizes="(max-width: 900px) 75vw, 34vw" width="1300" height="1733" alt="Le bottiglie della cantina sotto un arco di pietra" loading="lazy"></figure>
+</section>
+
+<section class="invito" data-tono-sezione="scuro">
+  <figure class="entra luce"><img src="images/luce/tavolo.webp" srcset="images/luce/tavolo-800.webp 800w, images/luce/tavolo.webp 2200w" sizes="100vw" width="2200" height="1467" alt="Un tavolo tondo apparecchiato nel buio, con due candele" loading="lazy"></figure>
+  <div class="testo sale">
+    <h2>Il vostro tavolo<br>è pronto.</h2>
+    <a class="azione" href="prenotazioni.html">Prenota un tavolo</a>
+  </div>
+</section>
+</div>
+</main>
+
+<footer class="fondo" data-tono-sezione="scuro">
+  <div class="griglia">
+    <address data-recapiti></address>
+    <div class="orario" data-orari></div>
+    <nav aria-label="Piè di pagina">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="menu.html">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="prenotazioni.html">Prenotazioni</a>
+      <a href="contatti.html">Contatti</a>
+    </nav>
+  </div>
+  <p class="lampada" data-nome="ATELIER" aria-hidden="true">ATELIER</p>
+  <small>Sito dimostrativo, recapiti di esempio. © 2026 ATELIER</small>
+</footer>
+
+<button class="chat-open" type="button" aria-expanded="false" aria-controls="chat">Domande?</button>
+<aside id="chat" hidden aria-label="Assistente a risposte predefinite">
+  <header><strong>Risposte rapide</strong><button type="button" class="chat-close">Chiudi</button></header>
+  <div class="log" role="log"></div>
+  <div class="quick"><button type="button">Menu</button><button type="button">Orari</button><button type="button">Prenotazioni</button></div>
+  <form class="ask"><input aria-label="La vostra domanda" placeholder="Scrivete una domanda"><button>Invia</button></form>
+</aside>
+</body>
+</html>

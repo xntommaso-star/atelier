@@ -1,0 +1,157 @@
+:root { --nero: #141312; --crema: #ede4d3; --bianco: #faf7f1; --rame: #b87352; --scuro: #8c5234; --serif: "Cormorant Garamond", Georgia, serif; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--nero); color: var(--bianco); font: 1rem/1.7 Manrope, Arial, sans-serif; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.05; margin: 0 0 1.5rem; }
+h1 { font-size: clamp(3.5rem, 15vw, 12rem); letter-spacing: .08em; margin: 0; }
+h2 { font-size: clamp(2.5rem, 6vw, 5rem); }
+h3 { font-size: 2rem; margin: 1rem 0 0; }
+em { color: var(--rame); }
+img { display: block; width: 100%; object-fit: cover; }
+a { color: inherit; }
+figure { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+:focus-visible { outline: 2px solid var(--rame); outline-offset: 3px; }
+.pad { padding: clamp(5rem, 10vw, 9rem) max(1.25rem, (100% - 75rem) / 2); }
+.light { background: var(--crema); color: var(--nero); }
+.light em, .light .label { color: var(--scuro); }
+.label { color: var(--rame); font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; }
+.note { font-size: .85rem; border-top: 1px solid var(--rame); padding-top: 1rem; }
+.btn { display: inline-block; padding: .9rem 1.6rem; margin: .3rem 0; border: 1px solid var(--rame); text-decoration: none; transition: .3s; }
+.fill { background: var(--scuro); color: var(--bianco); }
+.btn:hover { background: var(--rame); color: var(--nero); }
+
+.top { position: fixed; inset: 0 0 auto; z-index: 5; display: flex; justify-content: space-between; align-items: center; padding: 1rem max(1.25rem, (100% - 75rem) / 2); transition: background .3s; }
+.top.solid, .top.open { background: var(--nero); }
+.logo { font: 500 1.6rem var(--serif); letter-spacing: .25em; text-decoration: none; }
+nav { display: flex; gap: 1.8rem; }
+nav a { text-decoration: none; font-size: .9rem; }
+nav a:hover { color: var(--rame); }
+.burger { display: none; border: 1px solid var(--rame); padding: .3rem 1rem; }
+
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; padding: 8rem max(1.25rem, (100% - 75rem) / 2) 5rem; background: linear-gradient(#14131255, #141312ee), url("../images/hero.jpg") center / cover; }
+.lead { font: italic 500 clamp(1.4rem, 3vw, 2rem)/1.4 var(--serif); max-width: 30rem; }
+section { scroll-margin-top: 3rem; }
+
+.philosophy { display: grid; grid-template-columns: 1.2fr 1fr .8fr; gap: 3rem; align-items: start; }
+.tall { height: 34rem; }
+.low { height: 22rem; margin-top: 16rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: .5rem 2rem; border-block: 1px solid var(--rame); padding-block: .8rem; margin-bottom: 3rem; }
+.tabs button { padding: .3rem 0; border-bottom: 2px solid transparent; }
+.tabs [aria-pressed="true"] { border-color: var(--scuro); color: var(--scuro); }
+.menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; align-items: start; }
+.menu-grid img { aspect-ratio: 4 / 5; }
+#dishes { list-style: none; padding: 0; margin: 0 0 2rem; }
+#dishes button { display: flex; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; padding: 1.4rem 0; border-bottom: 1px solid #8c523455; font: 500 1.5rem/1.3 var(--serif); }
+#dishes b { white-space: nowrap; font-weight: 500; }
+#dishes [aria-pressed="true"] { color: var(--scuro); font-style: italic; }
+.rooms { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; align-items: start; }
+.rooms img { aspect-ratio: 3 / 4; }
+.rooms article:nth-child(2) { margin-top: 6rem; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 18rem; gap: 1rem; }
+.gallery button { padding: 0; overflow: hidden; }
+.gallery button:first-child, .gallery button:last-child { grid-column: span 2; }
+.gallery img { height: 100%; transition: transform .6s; }
+.gallery button:hover img { transform: scale(1.05); }
+
+.booking, .contacts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; }
+.booking form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; align-content: start; }
+label { display: block; font-size: .8rem; }
+label :is(input, select, textarea) { width: 100%; min-height: 2.8rem; background: var(--nero); border: 0; border-bottom: 1px solid #faf7f177; border-radius: 0; color-scheme: dark; font-size: 1rem; }
+[aria-invalid="true"] { outline: 2px solid #ff9d85; }
+.wide { grid-column: 1 / -1; }
+address { font-style: normal; }
+.map { min-height: 22rem; display: grid; place-content: center; text-align: center; border: 1px solid var(--scuro); background: repeating-linear-gradient(35deg, transparent 0 60px, #8c523433 60px 63px), repeating-linear-gradient(120deg, transparent 0 85px, #8c523433 85px 88px); }
+.map span { font: 500 2rem var(--serif); background: var(--crema); padding: 0 1rem; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 3rem max(1.25rem, (100% - 75rem) / 2) 6rem; }
+
+.chat-open { position: fixed; right: 1rem; bottom: 1rem; z-index: 6; background: var(--scuro); color: var(--bianco); padding: .8rem 1.4rem; border-radius: 99px; }
+#chat { position: fixed; right: 1rem; bottom: 5rem; z-index: 6; width: min(22rem, 100% - 2rem); background: var(--bianco); color: var(--nero); border: 1px solid var(--rame); padding: 1rem; box-shadow: 0 20px 50px #0008; }
+#chat[hidden] { display: none; }
+#chat header, .ask { display: flex; justify-content: space-between; gap: .5rem; }
+.log { height: min(16rem, 35vh); overflow-y: auto; font-size: .9rem; }
+.log p { background: var(--crema); padding: .6rem .8rem; }
+.log .me { margin-left: 2rem; background: var(--nero); color: var(--bianco); }
+.quick { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .6rem; }
+.quick button, .ask button { border: 1px solid var(--scuro); padding: .2rem .7rem; font-size: .85rem; }
+.ask input { flex: 1; min-width: 0; }
+.lightbox { width: min(92vw, 60rem); padding: 1rem; border: 0; background: var(--nero); color: var(--bianco); text-align: center; }
+.lightbox img { max-height: 70vh; object-fit: contain; }
+.lightbox::backdrop { background: #000c; }
+
+@media (max-width: 900px) {
+  .js .burger { display: block; }
+  .js nav { display: none; }
+  .js .open nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; height: calc(100vh - 100%); overflow-y: auto; flex-direction: column; padding: 2rem 1.25rem; background: var(--nero); }
+  .js .open nav a { font: 500 2rem var(--serif); }
+  html:not(.js) .top { position: absolute; flex-wrap: wrap; }
+  html:not(.js) nav { flex-wrap: wrap; }
+  .philosophy, .menu-grid, .rooms, .booking, .contacts { grid-template-columns: minmax(0, 1fr); }
+  .tall, .low { height: 22rem; margin: 0; }
+  .rooms article:nth-child(2) { margin: 0; }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 12rem; }
+}
+@media (max-width: 520px) { .booking form, .gallery { grid-template-columns: minmax(0, 1fr); } .gallery button:first-child, .gallery button:last-child { grid-column: auto; } }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .js .reveal { opacity: 0; transform: translateY(2rem); transition: .8s; }
+  .js .reveal.in { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Pagine interne e anteprime in home */
+main > section:first-child:not(.hero) { padding-top: 9rem; min-height: 75vh; }
+.pad h1 { font-size: clamp(2.5rem, 6vw, 5rem); letter-spacing: 0; margin-bottom: 1.5rem; }
+nav [aria-current] { color: var(--rame); }
+footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.teasers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+.teasers a { text-decoration: none; }
+.teasers img { aspect-ratio: 4 / 5; }
+.teasers h2 { font-size: 2.5rem; margin: 1rem 0 0; }
+@media (max-width: 900px) {
+  .teasers { grid-template-columns: minmax(0, 1fr); }
+  html.js footer nav { display: flex; }
+}
+/* Ultima foto a tutta riga: nessun vuoto nella griglia */
+.gallery button:last-child { grid-column: 1 / -1; }
+
+/* =====================================================
+   TIPOGRAFIA EDITORIALE
+   Per tornare alla versione precedente, elimina da qui in giù.
+   ===================================================== */
+:root { --sans: Manrope, Arial, sans-serif; }
+body, button, input, select, textarea { font-family: var(--sans); }
+body { line-height: 1.75; }
+p, address { max-width: 62ch; }
+
+/* Titoli */
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; font-variant-numeric: lining-nums; text-wrap: balance; }
+.pad h1 { font-size: clamp(3rem, 7.5vw, 6.25rem); line-height: .98; letter-spacing: -.018em; margin-bottom: 2rem; }
+.pad h2 { font-size: clamp(2.4rem, 5vw, 4.25rem); line-height: 1.05; letter-spacing: -.01em; }
+h3 { font-size: clamp(1.85rem, 2.5vw, 2.25rem); line-height: 1.15; }
+.teasers h2 { font-size: clamp(2.1rem, 3vw, 2.75rem); }
+h1 em, h2 em { font-weight: 500; letter-spacing: 0; }
+.hero h1 { line-height: .95; letter-spacing: .06em; }
+
+/* Frasi evocative in corsivo */
+.hero .lead, .philosophy h1 + p, .booking h1 + p, .teasers p {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem); line-height: 1.45;
+}
+.hero .lead { font-size: clamp(1.5rem, 3vw, 2.15rem); }
+
+/* Occhielli, navigazione, pulsanti */
+.label { font-weight: 600; letter-spacing: .24em; line-height: 1.6; }
+nav a { font-weight: 400; letter-spacing: .045em; }
+.btn, .tabs button, .chat-open, .burger { font-weight: 600; letter-spacing: .05em; }
+.note { font-size: .875rem; line-height: 1.7; }
+
+/* La carta: nome in serif, prezzo in Manrope */
+#dishes button { align-items: baseline; font-size: clamp(1.45rem, 2.2vw, 1.75rem); line-height: 1.3; }
+#dishes b { font: 400 .95rem var(--sans); font-style: normal; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 520px) {
+  .pad h1 { font-size: clamp(2.75rem, 14vw, 3.5rem); line-height: 1.02; }
+  .pad h2 { font-size: clamp(2.2rem, 10.5vw, 2.75rem); }
+  .label { letter-spacing: .18em; }
+}

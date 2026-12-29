@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prenotazioni | ATELIER</title>
+<meta name="description" content="Modulo dimostrativo di prenotazione di ATELIER.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230c0b0a' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' text-anchor='middle' fill='%23f2ede3'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="stylesheet" href="css/atelier.css">
+<link rel="preload" as="image" type="image/webp" href="images/luce/posto.webp" imagesrcset="images/luce/posto-800.webp 800w, images/luce/posto.webp 1600w" imagesizes="(max-width: 900px) 100vw, 42vw">
+<script src="js/data.js" defer></script>
+<script src="js/atelier.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="top" data-tono="chiaro">
+  <button class="apri" type="button" aria-haspopup="dialog" aria-expanded="false">Menu</button>
+  <a class="logo" href="index.html">ATELIER</a>
+  <a class="filo" href="prenotazioni.html">Prenota</a>
+</header>
+<dialog class="indice" aria-label="Navigazione">
+  <button class="chiudi" type="button">Chiudi</button>
+  <nav aria-label="Principale">
+      <a href="index.html">Home</a>
+      <a href="menu.html">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="prenotazioni.html" aria-current="page">Prenotazioni</a>
+      <a href="contatti.html">Contatti</a>
+  </nav>
+  <div class="vista" aria-hidden="true"></div>
+</dialog>
+
+<main id="contenuto">
+<section class="prenota griglia" data-tono-sezione="chiaro">
+  <div class="modulo su-chiaro">
+    <h1>Il vostro tavolo</h1>
+    <p class="nota">Modulo dimostrativo: nessuna prenotazione viene inviata.</p>
+    <form method="dialog">
+      <label class="tutto data"><span class="campo">Data</span><input type="date" name="data" required aria-describedby="e-data"><span class="errore" id="e-data"></span></label>
+      <fieldset aria-describedby="e-ora"><legend>Ora</legend><div class="scelte ore" aria-live="polite"></div><span class="errore" id="e-ora"></span></fieldset>
+      <fieldset><legend>Ospiti</legend><div class="scelte ospiti"></div></fieldset>
+      <div class="tutto"><label><span class="campo">Nome</span><input name="nome" autocomplete="name" required aria-describedby="e-nome"><span class="errore" id="e-nome"></span></label></div>
+      <label><span class="campo">Email</span><input name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="errore" id="e-email"></span></label>
+      <label><span class="campo">Telefono</span><input name="telefono" type="tel" autocomplete="tel" required aria-describedby="e-telefono"><span class="errore" id="e-telefono"></span></label>
+      <label class="tutto"><span class="campo">Richieste (facoltativo)</span><textarea name="note" rows="2"></textarea></label>
+      <button class="azione tutto">Verifica richiesta</button>
+      <p class="stato tutto" role="status"></p>
+    </form>
+    <noscript><p>Per usare il modulo attivate JavaScript.</p></noscript>
+  </div>
+  <figure class="posto">
+    <div class="entra luce"><img src="images/luce/posto.webp" srcset="images/luce/posto-800.webp 800w, images/luce/posto.webp 1600w" sizes="(max-width: 900px) 100vw, 42vw" width="1600" height="2155" alt="Una mano posa un calice sulla tovaglia bianca" style="--fuoco: 45% 40%" fetchpriority="high"></div>
+    <figcaption>Scegliete data, ora e numero di ospiti.</figcaption>
+  </figure>
+</section>
+</main>
+
+<footer class="fondo" data-tono-sezione="scuro">
+  <div class="griglia">
+    <address data-recapiti></address>
+    <div class="orario" data-orari></div>
+    <nav aria-label="Piè di pagina">
+      <a href="index.html">Home</a>
+      <a href="menu.html">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="prenotazioni.html" aria-current="page">Prenotazioni</a>
+      <a href="contatti.html">Contatti</a>
+    </nav>
+  </div>
+  <p class="lampada" data-nome="ATELIER" aria-hidden="true">ATELIER</p>
+  <small>Sito dimostrativo, recapiti di esempio. © 2026 ATELIER</small>
+</footer>
+
+<button class="chat-open" type="button" aria-expanded="false" aria-controls="chat">Domande?</button>
+<aside id="chat" hidden aria-label="Assistente a risposte predefinite">
+  <header><strong>Risposte rapide</strong><button type="button" class="chat-close">Chiudi</button></header>
+  <div class="log" role="log"></div>
+  <div class="quick"><button type="button">Menu</button><button type="button">Orari</button><button type="button">Prenotazioni</button></div>
+  <form class="ask"><input aria-label="La vostra domanda" placeholder="Scrivete una domanda"><button>Invia</button></form>
+</aside>
+</body>
+</html>

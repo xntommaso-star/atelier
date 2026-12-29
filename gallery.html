@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery | ATELIER</title>
+<meta name="description" content="Dettagli di una serata da ATELIER: la sala, la cucina, i piatti e la cantina in fotografia.">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230c0b0a' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' text-anchor='middle' fill='%23f2ede3'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="stylesheet" href="css/atelier.css">
+<link rel="preload" as="image" type="image/webp" href="images/luce/g-tavola.webp" imagesrcset="images/luce/g-tavola-800.webp 800w, images/luce/g-tavola.webp 2000w" imagesizes="(max-width: 900px) 100vw, 75vw">
+<script src="js/data.js" defer></script>
+<script src="js/atelier.js" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="top" data-tono="chiaro">
+  <button class="apri" type="button" aria-haspopup="dialog" aria-expanded="false">Menu</button>
+  <a class="logo" href="index.html">ATELIER</a>
+  <a class="filo" href="prenotazioni.html">Prenota</a>
+</header>
+<dialog class="indice" aria-label="Navigazione">
+  <button class="chiudi" type="button">Chiudi</button>
+  <nav aria-label="Principale">
+      <a href="index.html">Home</a>
+      <a href="menu.html">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="prenotazioni.html">Prenotazioni</a>
+      <a href="contatti.html">Contatti</a>
+  </nav>
+  <div class="vista" aria-hidden="true"></div>
+</dialog>
+
+<main id="contenuto">
+<section class="tavole griglia" data-tono-sezione="chiaro" aria-label="La tavola e la cucina">
+  <h1>Dettagli di una serata</h1>
+  <button type="button" class="tavola g1" aria-label="Ingrandisci: La tavola apparecchiata"><span class="entra luce"><img src="images/luce/g-tavola.webp" srcset="images/luce/g-tavola-800.webp 800w, images/luce/g-tavola.webp 2000w" sizes="(max-width: 900px) 100vw, 75vw" width="2000" height="1334" alt="Un tavolo tondo e nero, apparecchiato accanto a una lampada accesa" style="--fuoco: 60% 60%" fetchpriority="high"></span><span class="nome">La tavola apparecchiata</span></button>
+  <button type="button" class="tavola g2" aria-label="Ingrandisci: Il primo calice"><span class="entra luce"><img src="images/luce/g-calici.webp" srcset="images/luce/g-calici-800.webp 800w, images/luce/g-calici.webp 1400w" sizes="(max-width: 900px) 58vw, 34vw" width="1400" height="2100" alt="Una mano versa il vino in un calice, sulla tovaglia bianca" style="--fuoco: 50% 60%" loading="lazy"></span><span class="nome">Il primo calice</span></button>
+  <button type="button" class="tavola g3" aria-label="Ingrandisci: Un secondo piatto"><span class="entra luce"><img src="images/luce/g-brace.webp" srcset="images/luce/g-brace-800.webp 800w, images/luce/g-brace.webp 2000w" sizes="(max-width: 900px) 92vw, 50vw" width="2000" height="1329" alt="Carne con l’osso su un piatto scuro, su un tavolo di legno" style="--fuoco: 55% 60%" loading="lazy"></span><span class="nome">Un secondo piatto</span></button>
+  <button type="button" class="tavola g4" aria-label="Ingrandisci: Il gesto in cucina"><span class="entra luce"><img src="images/luce/g-mani.webp" srcset="images/luce/g-mani-800.webp 800w, images/luce/g-mani.webp 1400w" sizes="(max-width: 900px) 50vw, 34vw" width="1400" height="1842" alt="Le mani di un cuoco compongono una fila di piatti blu" style="--fuoco: 60% 60%" loading="lazy"></span><span class="nome">Il gesto in cucina</span></button>
+  <button type="button" class="tavola g5" aria-label="Ingrandisci: Un primo piatto"><span class="entra luce"><img src="images/luce/g-pasta.webp" srcset="images/luce/g-pasta-800.webp 800w, images/luce/g-pasta.webp 1400w" sizes="(max-width: 900px) 50vw, 34vw" width="1400" height="1750" alt="Pasta con peperoncino ed erbe in una ciotola di ceramica scura" style="--fuoco: 45% 60%" loading="lazy"></span><span class="nome">Un primo piatto</span></button>
+</section>
+<section class="tavole notte griglia" data-tono-sezione="scuro" aria-label="La sera">
+  <button type="button" class="tavola g6" aria-label="Ingrandisci: Al banco"><span class="entra luce"><img src="images/luce/g-banco.webp" srcset="images/luce/g-banco-800.webp 800w, images/luce/g-banco.webp 2200w" sizes="(max-width: 900px) 100vw, 100vw" width="2200" height="1468" alt="Una fila di calici pieni sul bancone, nella luce della sera" style="--fuoco: 50% 60%" loading="lazy"></span><span class="nome">Al banco</span></button>
+  <button type="button" class="tavola g7" aria-label="Ingrandisci: La cantina"><span class="entra luce"><img src="images/luce/g-cantina.webp" srcset="images/luce/g-cantina-800.webp 800w, images/luce/g-cantina.webp 1400w" sizes="(max-width: 900px) 42vw, 25vw" width="1400" height="2100" alt="Un corridoio buio con le bottiglie appena illuminate" style="--fuoco: 40% 50%" loading="lazy"></span><span class="nome">La cantina</span></button>
+  <button type="button" class="tavola g8" aria-label="Ingrandisci: Il brindisi"><span class="entra luce"><img src="images/luce/g-brindisi.webp" srcset="images/luce/g-brindisi-800.webp 800w, images/luce/g-brindisi.webp 1400w" sizes="(max-width: 900px) 58vw, 50vw" width="1400" height="2100" alt="Tre mani brindano sopra una tavola apparecchiata" style="--fuoco: 50% 45%" loading="lazy"></span><span class="nome">Il brindisi</span></button>
+</section>
+<section class="tavole mattina griglia" data-tono-sezione="sabbia" aria-label="La sala e i dolci">
+  <button type="button" class="tavola g9" aria-label="Ingrandisci: La sala, prima del servizio"><span class="entra luce"><img src="images/luce/g-luce.webp" srcset="images/luce/g-luce-800.webp 800w, images/luce/g-luce.webp 2000w" sizes="(max-width: 900px) 100vw, 58vw" width="2000" height="1340" alt="La sala vuota attraversata dal sole basso" style="--fuoco: 50% 55%" loading="lazy"></span><span class="nome">La sala, prima del servizio</span></button>
+  <button type="button" class="tavola g10" aria-label="Ingrandisci: L’ultimo dettaglio"><span class="entra luce"><img src="images/luce/g-pinza.webp" srcset="images/luce/g-pinza-800.webp 800w, images/luce/g-pinza.webp 1400w" sizes="(max-width: 900px) 58vw, 25vw" width="1400" height="2100" alt="Lo chef posa le erbe sul piatto con una pinzetta" style="--fuoco: 50% 70%" loading="lazy"></span><span class="nome">L’ultimo dettaglio</span></button>
+  <button type="button" class="tavola g11" aria-label="Ingrandisci: La materia"><span class="entra luce"><img src="images/luce/g-pere.webp" srcset="images/luce/g-pere-800.webp 800w, images/luce/g-pere.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="1798" alt="Tre pere una sull’altra, su fondo nero" style="--fuoco: 50% 65%" loading="lazy"></span><span class="nome">La materia</span></button>
+  <button type="button" class="tavola g12" aria-label="Ingrandisci: Un dolce"><span class="entra luce"><img src="images/luce/g-dolce.webp" srcset="images/luce/g-dolce-800.webp 800w, images/luce/g-dolce.webp 2000w" sizes="(max-width: 900px) 100vw, 58vw" width="2000" height="1334" alt="Tre ciliegie lucide su un piatto bianco irregolare" style="--fuoco: 50% 45%" loading="lazy"></span><span class="nome">Un dolce</span></button>
+</section>
+<dialog class="lightbox" aria-label="Fotografia ingrandita">
+  <img alt="">
+  <div><p aria-live="polite"></p><button type="button" class="prima">Precedente</button><button type="button" class="dopo">Successiva</button><button type="button" class="via">Chiudi</button></div>
+</dialog>
+</main>
+
+<footer class="fondo" data-tono-sezione="scuro">
+  <div class="griglia">
+    <address data-recapiti></address>
+    <div class="orario" data-orari></div>
+    <nav aria-label="Piè di pagina">
+      <a href="index.html">Home</a>
+      <a href="menu.html">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html" aria-current="page">Gallery</a>
+      <a href="prenotazioni.html">Prenotazioni</a>
+      <a href="contatti.html">Contatti</a>
+    </nav>
+  </div>
+  <p class="lampada" data-nome="ATELIER" aria-hidden="true">ATELIER</p>
+  <small>Sito dimostrativo, recapiti di esempio. © 2026 ATELIER</small>
+</footer>
+
+<button class="chat-open" type="button" aria-expanded="false" aria-controls="chat">Domande?</button>
+<aside id="chat" hidden aria-label="Assistente a risposte predefinite">
+  <header><strong>Risposte rapide</strong><button type="button" class="chat-close">Chiudi</button></header>
+  <div class="log" role="log"></div>
+  <div class="quick"><button type="button">Menu</button><button type="button">Orari</button><button type="button">Prenotazioni</button></div>
+  <form class="ask"><input aria-label="La vostra domanda" placeholder="Scrivete una domanda"><button>Invia</button></form>
+</aside>
+</body>
+</html>
