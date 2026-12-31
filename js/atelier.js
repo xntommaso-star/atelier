@@ -331,6 +331,24 @@ function aggiorna() {
 }
 addEventListener("scroll", () => { if (!attesa) { attesa = true; requestAnimationFrame(aggiorna); } }, { passive: true });
 addEventListener("resize", aggiorna);
+addEventListener("scrollend", aggiorna);
+// Safari può riportare la pagina in cima senza evento di scorrimento: all'arrivo la testata si ricontrolla da sola
+let controllo;
+function assesta() {
+  clearInterval(controllo);
+  const fine = performance.now() + 2000;
+  controllo = setInterval(() => { aggiorna(); if (performance.now() > fine) clearInterval(controllo); }, 100);
+}
+["load", "pageshow"].forEach((e) => addEventListener(e, assesta));
+// Già nella Home: il nome e la voce Home riportano in cima senza ricaricare
+if (apertura) $$('a[href="index.html"]').forEach((a) => a.addEventListener("click", (e) => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  if (indice.open) indice.close();
+  if (e.detail) a.blur();
+  scrollTo({ top: 0, behavior: fermo.matches ? "instant" : "smooth" });
+  assesta();
+}));
 // Le sezioni della carta nascono da data.js: l'ancora va raggiunta dopo averle create
 const arrivo = location.hash && document.getElementById(location.hash.slice(1));
 if (arrivo && tabs) arrivo.scrollIntoView({ behavior: "instant" });
@@ -359,4 +377,11 @@ if (lampada) {
       if (k < 1) requestAnimationFrame(passa);
     })(inizio);
   }, { threshold: 0.4 }).observe(lampada);
+}
+
+/* ---------- iPhone: con due dita si ingrandisce, ma non si rimpicciolisce oltre la pagina ---------- */
+if ("ongesturestart" in window) {
+  const ferma = (e) => { if (e.scale < 1 && e.cancelable && (window.visualViewport?.scale ?? 1) <= 1.01) e.preventDefault(); };
+  document.addEventListener("touchmove", (e) => { if (e.touches.length > 1) ferma(e); }, { passive: false });
+  document.addEventListener("gesturechange", ferma, { passive: false });
 }
