@@ -298,6 +298,8 @@ function aggiorna() {
     radice.classList.toggle("giu", y > ultimo && y > 160);
     ultimo = y;
   }
+  // Nella seconda metà della pagina il fondo è quello del piè di pagina: niente rimbalzo chiaro sotto
+  radice.classList.toggle("fine", y > (radice.scrollHeight - alto) / 2);
   // La testata prende il tono della sezione che le passa sotto
   const sotto = toni.filter((s) => s.getBoundingClientRect().top < 64).at(-1);
   const tono = sotto ? tonoDi(sotto) : "chiaro";

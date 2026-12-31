@@ -736,3 +736,11 @@ html { font-size: 94%; }
 /* Il nome fa da titolo alla parte serale: stessa misura del titolo della pagina */
 .tavola.g6 .luce .nome { padding-bottom: clamp(1.6rem, 3vw, 3rem); font-size: clamp(2.5rem, 11.6vw, 5.6rem); line-height: 1.02; letter-spacing: -.02em; }
 @media (min-width: 901px) { .tavola.g6 .luce .nome { font-size: calc(5.4 * var(--u)); margin-left: -.03em; } }
+
+/* FINE PAGINA: sotto il piè di pagina non si scorre oltre. In cima resta il trascinamento per aggiornare */
+main { background: var(--avorio); }
+.fine body { background: var(--nero); }
+@media (pointer: coarse) { html.fine, .fine body { overscroll-behavior-y: none; } }
+
+/* Contatti, telefono: la porta parte dallo stesso margine di titolo e indirizzo */
+@media (max-width: 900px) { .dove .porta { grid-column: 1 / 11; margin-inline: var(--lato) 0; } }
