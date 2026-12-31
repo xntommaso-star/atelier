@@ -80,6 +80,15 @@ if ($("[data-atti]")) $("[data-atti]").replaceChildren(...atti.flatMap((atto, i)
 const tabs = $(".tabs");
 let sezioni = [];
 if ($("#carta")) {
+  // Telefono: se la foto è uscita dallo schermo, scegliere un piatto la riporta in vista sotto l'indice
+  const inVista = (sezione) => {
+    if (!matchMedia("(max-width: 900px)").matches) return;
+    const q = $(".quadro", sezione).getBoundingClientRect(), t = $("h2", sezione).getBoundingClientRect();
+    if (q.top >= tabs.getBoundingClientRect().bottom - 6 && q.bottom <= innerHeight) return;
+    guida = performance.now() + 900;
+    radice.classList.add("giu");
+    scrollTo({ top: scrollY + Math.min(q.top, t.top) - tabs.offsetHeight - (sezione.id === "secondi" ? 0 : 10), behavior: fermo.matches ? "instant" : "smooth" });
+  };
   const portate = Object.keys(DATA.menu).filter((n) => n !== "Degustazione");
   portate.forEach((nome) => {
     const sezione = nuovo("section", undefined, "portata griglia"), titolo = nuovo("h2", nome);
@@ -100,7 +109,7 @@ if ($("#carta")) {
       b.type = "button";
       b.append(nuovo("strong", piatto), nuovo("b", `€ ${prezzo}`));
       if (descrizione) b.append(nuovo("span", descrizione));
-      b.addEventListener("click", scegli);
+      b.addEventListener("click", () => { scegli(); inVista(sezione); });
       b.addEventListener("focus", scegli);
       b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && scegli());
       li.append(b);
@@ -290,12 +299,12 @@ $$(".entra, .sale, .mappa").forEach((el) => visti.observe(el));
 const apertura = $(".apertura"), palchi = $$(".atto"), parole = dichiarazione ? $$("span", dichiarazione) : [];
 const toni = $$("[data-tono-sezione], .portata");
 const tonoDi = (el) => el.dataset.tonoSezione || { secondi: "scuro", dolci: "sabbia" }[el.id] || "chiaro";
-let ultimo = scrollY, attesa = false, attuale;
+let guida = 0, ultimo = scrollY, attesa = false, attuale;
 function aggiorna() {
   attesa = false;
   const y = scrollY, alto = innerHeight;
   if (Math.abs(y - ultimo) > 6) {
-    radice.classList.toggle("giu", y > ultimo && y > 160);
+    radice.classList.toggle("giu", (y > ultimo || performance.now() < guida) && y > 160);
     ultimo = y;
   }
   // Nella seconda metà della pagina il fondo è quello del piè di pagina: niente rimbalzo chiaro sotto

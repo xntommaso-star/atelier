@@ -756,3 +756,51 @@ main { background: var(--avorio); }
 
 /* Nulla può allargare la pagina oltre lo schermo */
 main { overflow-x: clip; }
+
+/* LA CARTA, telefono: proporzioni più raccolte */
+@media (max-width: 900px) {
+  .frontespizio h1 { font-size: clamp(2.5rem, 12.6vw, 5.6rem); }
+  .frontespizio .premessa { padding: .9rem 0 1.5rem var(--lato); font-size: .92rem; line-height: 1.55; }
+  .frontespizio .luce, #antipasti .quadro, #primi .quadro, #dolci .quadro { margin-inline: calc(var(--lato) + 8vw); }
+  .frontespizio .luce { height: 42vw; }
+  #antipasti .quadro { height: 62vw; }
+  #primi .quadro { aspect-ratio: 1; margin-top: 1rem; }
+  #secondi .quadro { height: 62vw; }
+  #dolci .quadro { aspect-ratio: 6 / 5; margin-top: 1rem; }
+  .portata { padding-block: 3.2rem; }
+  #antipasti { padding-top: 1.8rem; }
+  #secondi { padding-top: 0; }
+  .portata h2, #antipasti h2, #primi h2, #secondi h2, #dolci h2 { font-size: clamp(2rem, 9.6vw, 4.2rem); }
+  #antipasti h2 { margin-top: 1.3rem; }
+  #antipasti .elenco, #primi .elenco, #secondi .elenco, #dolci .elenco { padding-top: .7rem; }
+  .piatto { gap: .3rem 1.2rem; padding-block: .95rem; }
+  .piatto strong { font-size: clamp(1.15rem, 4.7vw, 1.75rem); }
+  .piatto span { font-size: max(13.4px, .92rem); line-height: 1.5; }
+  .piatto b { font-size: .98rem; }
+  .prologo { padding-block: 3.6rem; }
+  .prologo h2 { font-size: clamp(2.4rem, 11vw, 5rem); }
+  .prologo p { padding-top: 1rem; font-size: 1rem; }
+  .atto h3, .atto:nth-child(even) h3 { font-size: clamp(2.3rem, 10.6vw, 5rem); }
+  .atto p { font-size: max(13.4px, .95rem); line-height: 1.5; }
+  .top:not([data-tono="foto"]) ~ .chat-open { min-height: 40px; padding: .4rem .95rem; font-size: .88rem; }
+}
+
+/* LA CARTA, telefono: ogni portata (foto, titolo e tre piatti) sta in una schermata */
+@media (max-width: 900px) {
+  .portata { padding-block: 1.9rem 2.4rem; }
+  #antipasti { padding-top: 1.4rem; }
+  #secondi { padding-top: 0; }
+  #antipasti .quadro, #primi .quadro, #dolci .quadro { height: min(54vw, 31svh); aspect-ratio: auto; }
+  #secondi .quadro { height: min(66vw, 38svh); }
+  #primi .quadro, #dolci .quadro { margin-top: .6rem; }
+  .portata h2, #antipasti h2, #primi h2, #secondi h2, #dolci h2 { font-size: clamp(1.75rem, 8vw, 3.6rem); }
+  #antipasti h2 { margin-top: .8rem; }
+  #secondi h2 { margin-top: -.7em; }
+  #antipasti .elenco, #primi .elenco, #secondi .elenco, #dolci .elenco { padding-top: .3rem; }
+  .piatto { gap: .15rem 1.1rem; padding-block: .68rem; }
+  .piatto strong { font-size: clamp(1.08rem, 4.3vw, 1.6rem); }
+  .piatto span { font-size: max(13px, .88rem); line-height: 1.42; }
+  .piatto::after { bottom: .2rem; }
+}
+/* Al tocco il passaggio del mouse resta "incollato": gli altri piatti non si attenuano */
+@media (hover: none) { .elenco:has(.piatto:hover) .piatto:not(:hover) { opacity: 1; } }
