@@ -338,11 +338,14 @@ aggiorna();
 const lampada = $(".lampada");
 if (lampada) {
   const punta = (x, y) => { lampada.style.setProperty("--x", `${x}%`); lampada.style.setProperty("--y", `${(y * 0.0084).toFixed(3)}em`); };
-  lampada.addEventListener("pointermove", (e) => {
+  // Mouse: basta passarci sopra. Dito: tocco o trascinamento orizzontale (touch-action nel CSS)
+  const segui = (e) => {
     const r = lampada.getBoundingClientRect();
     lampada.dataset.mano = "1";
-    punta(((e.clientX - r.left) / r.width) * 100, ((e.clientY - r.top) / r.height) * 100);
-  });
+    punta(limita((e.clientX - r.left) / r.width) * 100, limita((e.clientY - r.top) / r.height) * 100);
+  };
+  lampada.addEventListener("pointerdown", segui);
+  lampada.addEventListener("pointermove", segui);
   new IntersectionObserver(([v], oss) => {
     if (!v.isIntersecting || fermo.matches) return;
     oss.disconnect();
