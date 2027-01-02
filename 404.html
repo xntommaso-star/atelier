@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<title>Pagina non trovata | ATELIER</title>
+<meta name="robots" content="noindex">
+<base href="/">
+<script>if (location.protocol === "file:" || /\/404(\.html)?$/.test(location.pathname)) document.querySelector("base").remove();</script>
+<meta name="theme-color" content="#0c0b0a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230c0b0a' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' text-anchor='middle' fill='%23f2ede3'%3EA%3C/text%3E%3C/svg%3E">
+<style>@view-transition { navigation: auto; }</style>
+<link rel="stylesheet" href="css/atelier.css?v=38">
+<link rel="preload" as="image" type="image/webp" href="images/luce/tavolo.webp" imagesrcset="images/luce/tavolo-800.webp 800w, images/luce/tavolo.webp 2200w" imagesizes="100vw">
+<script src="js/data.js" defer></script>
+<script src="js/atelier.js?v=6" defer></script>
+</head>
+<body>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<script>document.querySelector(".salta").href = location.pathname + location.search + "#contenuto";</script>
+<header class="top" data-tono="scuro">
+  <button class="apri" type="button" aria-haspopup="dialog" aria-expanded="false">Menu</button>
+  <a class="logo" href="index.html">ATELIER</a>
+  <a class="filo" href="prenotazioni.html">Prenota</a>
+</header>
+<dialog class="indice" aria-label="Navigazione">
+  <button class="chiudi" type="button">Chiudi</button>
+  <nav aria-label="Principale">
+      <a href="index.html">Home</a>
+      <a href="menu.html">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="prenotazioni.html">Prenotazioni</a>
+      <a href="contatti.html">Contatti</a>
+  </nav>
+  <div class="vista" aria-hidden="true"></div>
+</dialog>
+
+<main id="contenuto">
+<section class="invito smarrita" data-tono-sezione="scuro">
+  <figure class="entra luce"><img src="images/luce/tavolo.webp" srcset="images/luce/tavolo-800.webp 800w, images/luce/tavolo.webp 2200w" sizes="100vw" width="2200" height="1467" alt="Un tavolo tondo apparecchiato nel buio, con due candele spente" fetchpriority="high"></figure>
+  <div class="testo sale">
+    <h1>Questo tavolo<br>non c’è.</h1>
+    <p>La pagina che cercate non esiste o è stata spostata.</p>
+    <p class="vie"><a class="azione" href="index.html">Torna alla Home</a><a class="filo" href="menu.html">Leggi la carta</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="fondo" data-tono-sezione="scuro">
+  <div class="griglia">
+    <address data-recapiti></address>
+    <div class="orario" data-orari></div>
+    <nav aria-label="Piè di pagina">
+      <a href="index.html">Home</a>
+      <a href="menu.html">La carta</a>
+      <a href="esperienza.html">Esperienza</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="prenotazioni.html">Prenotazioni</a>
+      <a href="contatti.html">Contatti</a>
+    </nav>
+  </div>
+  <p class="lampada" data-nome="ATELIER" aria-hidden="true">ATELIER</p>
+  <small>Sito dimostrativo, recapiti di esempio. © 2026 ATELIER</small>
+</footer>
+
+<button class="chat-open" type="button" aria-expanded="false" aria-controls="chat">Domande?</button>
+<aside id="chat" hidden aria-label="Assistente a risposte predefinite">
+  <header><strong>Risposte rapide</strong><button type="button" class="chat-close">Chiudi</button></header>
+  <div class="log" role="log"></div>
+  <div class="quick"><button type="button">Menu</button><button type="button">Orari</button><button type="button">Prenotazioni</button></div>
+  <form class="ask"><input aria-label="La vostra domanda" placeholder="Scrivete una domanda"><button>Invia</button></form>
+</aside>
+</body>
+</html>

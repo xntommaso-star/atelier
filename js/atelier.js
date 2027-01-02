@@ -80,6 +80,8 @@ if ($("[data-atti]")) $("[data-atti]").replaceChildren(...atti.flatMap((atto, i)
 const tabs = $(".tabs");
 let sezioni = [];
 if ($("#carta")) {
+  // Nella pagina c'è già la carta scritta da strumenti/carta.mjs, per chi non ha JavaScript: qui prende il suo posto quella con foto e filtro
+  [tabs, $("#carta"), $("#atti")].forEach((el) => el.replaceChildren());
   // Telefono: se la foto è uscita dallo schermo, scegliere un piatto la riporta in vista sotto l'indice
   const inVista = (sezione) => {
     if (!matchMedia("(max-width: 900px)").matches) return;
@@ -90,13 +92,21 @@ if ($("#carta")) {
     scrollTo({ top: scrollY + Math.min(q.top, t.top) - tabs.offsetHeight - (sezione.id === "secondi" ? 0 : 10), behavior: fermo.matches ? "instant" : "smooth" });
   };
   const portate = Object.keys(DATA.menu).filter((n) => n !== "Degustazione");
+  // Allergeni: una riga per piatto e per atto. Il filtro "Evito" li segnala, senza nascondere nulla
+  const schede = [];
+  const rigaAllergeni = (elemento, allergeni, atto) => {
+    if (!allergeni) return [];
+    const riga = nuovo("span", undefined, "allergeni");
+    schede.push({ elemento, allergeni, riga, atto });
+    return [riga];
+  };
   portate.forEach((nome) => {
     const sezione = nuovo("section", undefined, "portata griglia"), titolo = nuovo("h2", nome);
     const lista = nuovo("ul", undefined, "elenco"), quadro = nuovo("figure", undefined, "quadro luce entra");
     sezione.id = slug(nome);
     titolo.id = `t-${sezione.id}`;
     sezione.setAttribute("aria-labelledby", titolo.id);
-    DATA.menu[nome].forEach(([piatto, prezzo, codice, descrizione], i) => {
+    DATA.menu[nome].forEach(([piatto, prezzo, codice, descrizione, allergeni], i) => {
       const f = DATA.foto[codice], li = nuovo("li"), b = nuovo("button", undefined, "piatto");
       const img = foto(f.file, f.alt, "(max-width: 900px) 100vw, " + (nome === "Secondi" ? "100vw" : "50vw"), f.fuoco);
       const scegli = () => {
@@ -109,6 +119,7 @@ if ($("#carta")) {
       b.type = "button";
       b.append(nuovo("strong", piatto), nuovo("b", `€ ${prezzo}`));
       if (descrizione) b.append(nuovo("span", descrizione));
+      b.append(...rigaAllergeni(li, allergeni));
       b.addEventListener("click", () => { scegli(); inVista(sezione); });
       b.addEventListener("focus", scegli);
       b.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && scegli());
@@ -126,12 +137,53 @@ if ($("#carta")) {
   $("#atti").append(...atti.map((atto, i) => {
     const dati = DATA.atti[i] || {}, li = nuovo("li", undefined, "atto"), palco = nuovo("div", undefined, "palco"), luce = nuovo("div", undefined, "luce"), testo = nuovo("div", undefined, "testo");
     if (dati.file) luce.append(foto(dati.file, "", "100vw", dati.fuoco));
-    const descrizione = (tutti.find((p) => p[2] === dati.piatto) || [])[3];
-    testo.append(nuovo("h3", atto), nuovo("p", `${ordinali[i] ? `${ordinali[i]} atto. ` : ""}${descrizione ? `${descrizione}.` : ""}`));
+    const [, , , descrizione, allergeni] = tutti.find((p) => p[2] === dati.piatto) || [];
+    const nota = nuovo("p", `${ordinali[i] ? `${ordinali[i]} atto. ` : ""}${descrizione ? `${descrizione}.` : ""}`);
+    nota.append(...rigaAllergeni(li, allergeni, true));
+    testo.append(nuovo("h3", atto), nota);
     palco.append(luce, testo);
     li.append(palco);
     return li;
   }));
+
+  const presenti = new Set(schede.flatMap((s) => s.allergeni));
+  if (presenti.size) {
+    const elenco = (voci, unione = "e") => voci.join(", ").replace(/, ([^,]+)$/, ` ${unione} $1`);
+    const filtro = nuovo("details", undefined, "evito"), titolo = nuovo("summary"), frase = nuovo("span"), gruppo = nuovo("fieldset"), esito = nuovo("p", undefined, "esito"), azzera = nuovo("button", "Azzera", "filo");
+    const scelte = [...new Set([...DATA.allergeni, ...presenti])].filter((nome) => presenti.has(nome)).map((nome) => {
+      const label = nuovo("label"), input = nuovo("input");
+      input.type = "checkbox";
+      input.value = nome;
+      label.append(input, nome);
+      return label;
+    });
+    const aggiornaFiltro = () => {
+      const evitati = scelte.map((l) => $("input", l)).filter((x) => x.checked).map((x) => x.value);
+      schede.forEach((s) => {
+        const trovati = s.allergeni.filter((nome) => evitati.includes(nome)), altri = s.allergeni.filter((nome) => !evitati.includes(nome));
+        s.evita = trovati.length > 0;
+        s.elemento.classList.toggle("da-evitare", s.evita);
+        s.riga.textContent = s.evita ? `Da evitare: contiene ${elenco(trovati)}${altri.length ? ` (e ${altri.join(", ")})` : ""}` : s.allergeni.length ? `Contiene ${elenco(s.allergeni)}` : "Nessun allergene indicato";
+      });
+      const piatti = schede.filter((s) => !s.atto), serviti = schede.filter((s) => s.atto), senza = piatti.filter((s) => !s.evita).length, atti = serviti.filter((s) => s.evita).length;
+      frase.textContent = evitati.length ? `Evito ${elenco(evitati)}` : "Allergie? Segnate cosa evitate";
+      esito.textContent = evitati.length ? `${senza} ${senza === 1 ? "piatto" : "piatti"} su ${piatti.length} senza ${elenco(evitati, "né")}. Nella degustazione ${atti ? `${atti === 1 ? "un atto" : `${atti} atti`} su ${serviti.length} da evitare` : "nessun atto da evitare"}.` : "Scegliete uno o più ingredienti: i piatti che li contengono vengono segnalati.";
+      azzera.hidden = !evitati.length;
+    };
+    gruppo.append(nuovo("legend", "Evito"), ...scelte);
+    esito.setAttribute("role", "status");
+    azzera.type = "button";
+    azzera.addEventListener("click", () => {
+      scelte.forEach((l) => { $("input", l).checked = false; });
+      aggiornaFiltro();
+      $("input", gruppo).focus();
+    });
+    gruppo.addEventListener("change", aggiornaFiltro);
+    titolo.append(frase);
+    filtro.append(titolo, gruppo, esito, azzera, nuovo("p", "Allergeni di esempio. Confermate sempre gli ingredienti con il personale.", "nota"));
+    $("#carta").prepend(filtro);
+    aggiornaFiltro();
+  }
 
   Object.keys(DATA.menu).forEach((nome) => {
     const a = nuovo("a", nome);
@@ -194,14 +246,33 @@ if (modulo) {
   };
   modulo.noValidate = true;
   campi.data.min = oggi;
-  ospiti.replaceChildren(...Array.from({ length: 8 }, (_, i) => scelta("ospiti", i + 1)));
+  const limite = new Date(adesso - adesso.getTimezoneOffset() * 60000); limite.setUTCFullYear(limite.getUTCFullYear() + 1);
+  const ultimoGiorno = limite.toISOString().slice(0, 10); // si prenota fino a un anno prima
+  campi.data.max = ultimoGiorno;
+  const oltre = scelta("ospiti", "gruppo");
+  oltre.lastChild.textContent = "Più di 8";
+  ospiti.replaceChildren(...Array.from({ length: 8 }, (_, i) => scelta("ospiti", i + 1)), oltre);
   $("input[value='2']", ospiti).checked = true;
+
+  // Carta o degustazione: la scelta sta anche nell'indirizzo (?esperienza=degustazione), così resta ricaricando la pagina
+  const degustazione = () => scelto("esperienza") === "degustazione";
+  const esperienza = () => $$("[data-per]", modulo).forEach((el) => { el.hidden = el.dataset.per !== scelto("esperienza"); });
+  $(`[name="esperienza"][value="${new URLSearchParams(location.search).get("esperienza") === "degustazione" ? "degustazione" : "carta"}"]`, modulo).checked = true;
+
+  // Oltre 8 persone si scrive il numero; l'occasione è facoltativa e suggerisce cosa scrivere nelle richieste
+  const gruppo = () => scelto("ospiti") === "gruppo", MAX_GRUPPO = 40;
+  const numero = () => (gruppo() ? campi.gruppo.value.trim() : scelto("ospiti"));
+  const IDEE = { Compleanno: "Nelle richieste potete scrivere chi festeggia e se volete una candelina sul dolce.", Anniversario: "Nelle richieste potete chiedere un tavolo appartato o un brindisi all’arrivo.", Lavoro: "Nelle richieste potete indicare i tempi da rispettare e come preferite il conto.", "Altra occasione": "Raccontateci l’occasione nelle richieste." };
+  const dettagli = () => {
+    $(".gruppo", modulo).hidden = !gruppo();
+    $("#d-occasione").textContent = IDEE[scelto("occasione")] || "";
+  };
 
   const frase = () => {
     if (!campi.data.value) return "";
     const data = new Date(`${campi.data.value}T12:00`).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
-    const ora = scelto("ora"), n = scelto("ospiti");
-    return `${data[0].toUpperCase()}${data.slice(1)}${ora ? `, ore ${ora}` : ""}, ${n === "1" ? "un ospite" : `${n} ospiti`}.`;
+    const ora = scelto("ora"), n = numero();
+    return `${data[0].toUpperCase()}${data.slice(1)}${ora ? `, ore ${ora}` : ""}, ${n === "1" ? "un ospite" : n ? `${n} ospiti` : "più di 8 ospiti"}, ${degustazione() ? "menu degustazione" : "alla carta"}.`;
   };
   const errore = (nome, testo = "") => {
     $(`#e-${nome}`).textContent = testo;
@@ -218,28 +289,117 @@ if (modulo) {
     if (uguale) uguale.checked = true;
   };
   orari();
-  const scrivi = () => { biglietto.textContent = frase() || invito; };
+  const scrivi = () => { biglietto.textContent = frase() || (degustazione() ? `Menu degustazione. ${invito}` : invito); };
+  esperienza();
+  dettagli();
+  scrivi();
   campi.data.addEventListener("change", () => { orari(); errore("ora"); scrivi(); });
   modulo.addEventListener("input", (e) => {
     stato.textContent = "";
+    if (e.target.name === "esperienza") {
+      esperienza();
+      try { history.replaceState(history.state, "", degustazione() ? "?esperienza=degustazione" : location.pathname); } catch { /* indirizzo non modificabile: la scelta resta nel modulo */ }
+    }
+    if (e.target.name === "ospiti") errore("gruppo");
+    dettagli();
     if ($(`#e-${e.target.name}`)) errore(e.target.name);
     scrivi();
   });
-  modulo.addEventListener("submit", (e) => {
-    e.preventDefault();
+  // Cellulari e fissi italiani, con o senza +39; numeri esteri con il prefisso
+  const telefonoValido = (t) => {
+    const n = t.replace(/[\s./()-]/g, "").replace(/^00/, "+");
+    if (/^\+(?!39)/.test(n)) return /^\+[1-9]\d{7,14}$/.test(n);
+    return /^(3[1-9]\d{7,8}|0[1-9]\d{4,9})$/.test(n.replace(/^\+39/, ""));
+  };
+  const mancanze = () => {
     const manca = {
-      data: !campi.data.value ? "Scegliete una data." : campi.data.value < oggi ? "Scegliete una data futura." : giorno() === DATA.giornoChiuso ? "Il lunedì siamo chiusi: scegliete un’altra data." : "",
+      data: !campi.data.value ? "Scegliete una data." : campi.data.value < oggi ? "Scegliete una data futura." : campi.data.value > ultimoGiorno ? "Scegliete una data entro un anno da oggi." : giorno() === DATA.giornoChiuso ? "Il lunedì siamo chiusi: scegliete un’altra data." : "",
       ora: scelto("ora") ? "" : campi.data.value && $("input", ore) ? "Scegliete un orario." : "",
-      nome: campi.nome.value.trim() ? "" : "Scrivete il vostro nome.",
-      email: campi.email.value.trim() && campi.email.validity.valid ? "" : "Scrivete un indirizzo email valido.",
-      telefono: campi.telefono.value.trim() ? "" : "Scrivete un numero di telefono."
+      gruppo: !gruppo() || (/^\d+$/.test(numero()) && +numero() >= 9 && +numero() <= MAX_GRUPPO) ? "" : +numero() >= 1 && +numero() <= 8 ? "Fino a 8 ospiti scegliete il numero qui sopra." : `Scrivete un numero da 9 a ${MAX_GRUPPO}.`,
+      nome: /\p{L}.*\p{L}/u.test(campi.nome.value) ? "" : "Scrivete il vostro nome.",
+      email: /^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(campi.email.value.trim()) ? "" : "Scrivete un indirizzo email valido.",
+      telefono: !campi.telefono.value.trim() ? "Scrivete un numero di telefono." : telefonoValido(campi.telefono.value) ? "" : "Controllate il numero, per esempio 333 000 0000. Dall’estero aggiungete il prefisso, con il +."
     };
     // Data futura ma senza più orari (oggi, a servizio finito)
     if (!manca.data && !manca.ora && !scelto("ora")) manca.data = "Per questa data non ci sono orari: sceglietene un’altra.";
+    return manca;
+  };
+  const completo = () => !Object.values(mancanze()).some(Boolean);
+
+  /* Riepilogo: prende il posto del modulo, che resta compilato. Il tasto Indietro del browser riporta al modulo */
+  const riepilogo = $(".riepilogo"), passaggio = $(".passaggio", riepilogo), concludi = $(".concludi", riepilogo), uscita = $(".uscita", riepilogo);
+  const invitoFinale = passaggio.textContent;
+  const indirizzo = () => (degustazione() ? "?esperienza=degustazione" : location.pathname);
+  const registra = (metodo, stato, url) => { try { history[metodo](stato, "", url); } catch { /* cronologia non disponibile: il passaggio funziona lo stesso */ } };
+  // Nella cronologia solo data, ora, ospiti e occasione: nome e recapiti restano nel modulo
+  const ricordo = () => ({ riepilogo: true, data: campi.data.value, ora: scelto("ora"), ospiti: scelto("ospiti"), gruppo: gruppo() ? numero() : "", occasione: scelto("occasione") });
+  const fatto = (si) => {
+    passaggio.textContent = si ? "La prova finisce qui. Nessuna richiesta è stata inviata e il tavolo non è prenotato." : invitoFinale;
+    concludi.hidden = si;
+    uscita.hidden = !si;
+  };
+  const riempi = () => {
+    const data = new Date(`${campi.data.value}T12:00`).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const voci = [
+      ["Esperienza", degustazione() ? "Degustazione" : "Alla carta", degustazione() && $("[data-atti-prezzo]", modulo).textContent],
+      ["Data", data[0].toUpperCase() + data.slice(1)],
+      ["Ora", scelto("ora")],
+      ["Ospiti", numero(), gruppo() && "Per i gruppi la conferma arriverebbe per telefono."],
+      ["Occasione", scelto("occasione")],
+      ["Nome", campi.nome.value.trim()],
+      ["Recapiti", `${campi.email.value.trim()}\n${campi.telefono.value.trim()}`],
+      ["Richieste", campi.note.value.trim()]
+    ];
+    $("dl", riepilogo).replaceChildren(...voci.filter(([, valore]) => valore).map(([nome, valore, nota]) => {
+      const riga = nuovo("div"), dd = nuovo("dd", valore);
+      if (nota) dd.append(nuovo("small", nota));
+      riga.append(nuovo("dt", nome), dd);
+      return riga;
+    }));
+  };
+  const mostra = (si) => {
+    if (si) { riempi(); fatto(false); }
+    modulo.hidden = si;
+    riepilogo.hidden = !si;
+    (si ? $("h2", riepilogo) : $("[name='esperienza']:checked", modulo)).focus({ preventScroll: true });
+    const inCima = () => scrollTo({ top: scrollY + modulo.parentElement.getBoundingClientRect().top - testata.offsetHeight, behavior: "instant" });
+    inCima();
+    requestAnimationFrame(inCima);
+  };
+  modulo.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const manca = mancanze(), primo = Object.keys(manca).find((nome) => manca[nome]);
     Object.entries(manca).forEach(([nome, testo]) => errore(nome, testo));
-    const primo = Object.keys(manca).find((nome) => manca[nome]);
-    stato.textContent = primo ? "Controllate i campi evidenziati." : `${frase()} I dati sono compilati correttamente. Nessuna prenotazione è stata inviata.`;
-    if (primo) (primo === "ora" ? $("input", ore) : campi[primo]).focus();
+    stato.textContent = primo ? "Controllate i campi evidenziati." : "";
+    if (primo) return (primo === "ora" ? $("input", ore) : campi[primo]).focus();
+    registra("pushState", ricordo(), `${indirizzo()}#riepilogo`);
+    mostra(true);
+  });
+  $(".modifica", riepilogo).addEventListener("click", () => (history.state?.riepilogo ? history.back() : mostra(false)));
+  concludi.addEventListener("click", () => { fatto(true); passaggio.focus({ preventScroll: true }); });
+  // Avanti verso il riepilogo: si riscrive con i dati attuali, ma solo se il modulo è ancora completo
+  const riapri = () => {
+    const si = completo();
+    registra("replaceState", si ? ricordo() : null, si ? `${indirizzo()}#riepilogo` : indirizzo());
+    if (si || modulo.hidden) mostra(si);
+  };
+  addEventListener("popstate", (e) => {
+    if (e.state?.riepilogo) riapri();
+    else if (!location.hash && modulo.hidden) mostra(false);
+  });
+  // Pagina ricaricata sul riepilogo: data, ora, ospiti e occasione tornano dalla cronologia; se nome e recapiti mancano si riparte dal modulo
+  addEventListener("pageshow", (e) => {
+    const prima = history.state;
+    dettagli(); // il browser può aver ripristinato le scelte senza avvisare
+    scrivi();
+    if (e.persisted || !prima?.riepilogo) return;
+    campi.data.value = prima.data;
+    orari();
+    [["ora", prima.ora], ["ospiti", prima.ospiti], ["occasione", prima.occasione || ""]].forEach(([nome, valore]) => { const el = $(`[name="${nome}"][value="${valore}"]`, modulo); if (el) el.checked = true; });
+    campi.gruppo.value = prima.gruppo || "";
+    dettagli();
+    scrivi();
+    riapri();
   });
 }
 

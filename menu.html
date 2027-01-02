@@ -7,13 +7,12 @@
 <meta name="description" content="La carta di ATELIER: antipasti, primi, secondi, dolci e la degustazione in cinque atti.">
 <meta name="theme-color" content="#0c0b0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230c0b0a' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' text-anchor='middle' fill='%23f2ede3'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
 <style>@view-transition { navigation: auto; }</style>
-<link rel="stylesheet" href="css/atelier.css?v=34">
-<script src="js/data.js" defer></script>
-<script src="js/atelier.js?v=6" defer></script>
+<link rel="stylesheet" href="css/atelier.css?v=37">
+<script src="js/data.js?v=3" defer></script>
+<script src="js/atelier.js?v=10" defer></script>
+<!-- Senza JavaScript: via i due pulsanti che non possono funzionare, foto della degustazione già illuminate. Le pagine restano nel piè di pagina -->
+<noscript><style>.apri { visibility: hidden; } .chat-open { display: none !important; } .atto { --p: 1; }</style></noscript>
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
@@ -41,25 +40,68 @@
   <p class="premessa">Per allergie e intolleranze confermate gli ingredienti con il personale.</p>
   <figure class="entra luce"><img src="images/luce/tartufi.webp" srcset="images/luce/tartufi-800.webp 800w, images/luce/tartufi.webp 2200w" sizes="(max-width: 900px) 92vw, 92vw" width="2200" height="1467" alt="Tartufi bianchi su marmo scuro" style="--fuoco: 50% 55%" fetchpriority="high"></figure>
 </header>
-<nav class="tabs" aria-label="Portate"></nav>
-<div id="carta"><noscript><p>Per leggere la carta attivate JavaScript.</p></noscript></div>
+<nav class="tabs" aria-label="Portate"><a href="#antipasti">Antipasti</a><a href="#primi">Primi</a><a href="#secondi">Secondi</a><a href="#dolci">Dolci</a><a href="#degustazione">Degustazione</a></nav>
+<div id="carta">
+<section class="portata griglia" id="antipasti" aria-labelledby="t-antipasti">
+  <figure class="quadro luce entra"><img class="accesa" src="images/luce/d1.webp" srcset="images/luce/d1-800.webp 800w, images/luce/d1.webp 1800w" sizes="(max-width: 900px) 100vw, 50vw" alt="Capesante scottate servite nella conchiglia" style="--fuoco: 50% 50%" loading="lazy" decoding="async"></figure>
+  <h2 id="t-antipasti">Antipasti</h2>
+  <ul class="elenco">
+    <li><div class="piatto"><strong>Capesante, topinambur e limone</strong><b>€ 26</b><span>Scottate appena, su crema di topinambur, con scorza di limone</span><span class="allergeni">Contiene molluschi e latte</span></div></li>
+    <li><div class="piatto"><strong>Battuta di Fassona, nocciola e tartufo nero</strong><b>€ 28</b><span>Tagliata al coltello, con nocciola tostata e tartufo nero a lamelle</span><span class="allergeni">Contiene frutta a guscio</span></div></li>
+    <li><div class="piatto"><strong>Carciofo, pecorino e menta</strong><b>€ 22</b><span>Brasato intero, con pecorino e foglie di menta fresca</span><span class="allergeni">Contiene latte</span></div></li>
+  </ul>
+</section>
+<section class="portata griglia" id="primi" aria-labelledby="t-primi">
+  <figure class="quadro luce entra"><img class="accesa" src="images/luce/d4.webp" srcset="images/luce/d4-800.webp 800w, images/luce/d4.webp 1800w" sizes="(max-width: 900px) 100vw, 50vw" alt="Risotto mantecato in un piatto ovale" style="--fuoco: 50% 52%" loading="lazy" decoding="async"></figure>
+  <h2 id="t-primi">Primi</h2>
+  <ul class="elenco">
+    <li><div class="piatto"><strong>Risotto allo zafferano e midollo</strong><b>€ 30</b><span>Mantecato lentamente e servito con midollo arrostito</span><span class="allergeni">Contiene latte e solfiti</span></div></li>
+    <li><div class="piatto"><strong>Ravioli di zucca, burro nocciola e salvia</strong><b>€ 26</b><span>Sfoglia tirata a mano, zucca al forno, burro nocciola e salvia</span><span class="allergeni">Contiene glutine, uova e latte</span></div></li>
+    <li><div class="piatto"><strong>Spaghettoni, ricci di mare e agrumi</strong><b>€ 34</b><span>Ricci aggiunti a crudo, fuori dal fuoco, con scorza di agrumi</span><span class="allergeni">Contiene glutine</span></div></li>
+  </ul>
+</section>
+<section class="portata griglia" id="secondi" aria-labelledby="t-secondi">
+  <figure class="quadro luce entra"><img class="accesa" src="images/luce/d7.webp" srcset="images/luce/d7-800.webp 800w, images/luce/d7.webp 1800w" sizes="(max-width: 900px) 100vw, 100vw" alt="Filetto di branzino con erbe fresche" style="--fuoco: 50% 50%" loading="lazy" decoding="async"></figure>
+  <h2 id="t-secondi">Secondi</h2>
+  <ul class="elenco">
+    <li><div class="piatto"><strong>Branzino, finocchio e olive</strong><b>€ 38</b><span>Cotto sulla pelle, con finocchio crudo e olive nere</span><span class="allergeni">Contiene pesce</span></div></li>
+    <li><div class="piatto"><strong>Guancia di vitello e sedano rapa</strong><b>€ 36</b><span>Brasata a lungo nel suo fondo, con crema di sedano rapa</span><span class="allergeni">Contiene latte, sedano e solfiti</span></div></li>
+    <li><div class="piatto"><strong>Cavolfiore arrosto, mandorla e capperi</strong><b>€ 28</b><span>Arrostito intero, con salsa di mandorla e capperi</span><span class="allergeni">Contiene frutta a guscio</span></div></li>
+  </ul>
+</section>
+<section class="portata griglia" id="dolci" aria-labelledby="t-dolci">
+  <figure class="quadro luce entra"><img class="accesa" src="images/luce/d10.webp" srcset="images/luce/d10-800.webp 800w, images/luce/d10.webp 1800w" sizes="(max-width: 900px) 100vw, 50vw" alt="Tiramisù con cacao e scaglie di cioccolato" style="--fuoco: 58% 45%" loading="lazy" decoding="async"></figure>
+  <h2 id="t-dolci">Dolci</h2>
+  <ul class="elenco">
+    <li><div class="piatto"><strong>Tiramisù Atelier</strong><b>€ 16</b><span>Montato al momento, con cacao amaro</span><span class="allergeni">Contiene glutine, uova e latte</span></div></li>
+    <li><div class="piatto"><strong>Cioccolato, sale e olio d’oliva</strong><b>€ 18</b><span>Fondente, con fiocchi di sale e olio d’oliva a crudo</span><span class="allergeni">Contiene uova, soia e latte</span></div></li>
+    <li><div class="piatto"><strong>Pera, ricotta e miele</strong><b>€ 15</b><span>Pera cotta dolcemente, ricotta fresca e miele</span><span class="allergeni">Contiene latte</span></div></li>
+  </ul>
+</section>
+</div><!-- fine carta -->
 <section class="degustazione" id="degustazione" data-tono-sezione="scuro" aria-labelledby="atti-titolo">
   <div class="prologo griglia">
-    <h2 id="atti-titolo" data-atti-titolo>Degustazione</h2>
-    <p data-atti-prezzo></p>
+    <h2 id="atti-titolo" data-atti-titolo>Cinque atti</h2>
+    <p data-atti-prezzo>€ 110 a persona, bevande escluse.</p>
   </div>
-  <ol id="atti"></ol>
+  <ol id="atti">
+<li class="atto"><div class="palco"><div class="luce"><img src="images/luce/atto1.webp" srcset="images/luce/atto1-800.webp 800w, images/luce/atto1.webp 1800w" sizes="100vw" alt="" style="--fuoco: 50% 45%" loading="lazy" decoding="async"></div><div class="testo"><h3>capesante</h3><p>Primo atto. Scottate appena, su crema di topinambur, con scorza di limone.<span class="allergeni">Contiene molluschi e latte</span></p></div></div></li>
+<li class="atto"><div class="palco"><div class="luce"><img src="images/luce/atto2.webp" srcset="images/luce/atto2-800.webp 800w, images/luce/atto2.webp 1800w" sizes="100vw" alt="" style="--fuoco: 50% 78%" loading="lazy" decoding="async"></div><div class="testo"><h3>risotto</h3><p>Secondo atto. Mantecato lentamente e servito con midollo arrostito.<span class="allergeni">Contiene latte e solfiti</span></p></div></div></li>
+<li class="atto"><div class="palco"><div class="luce"><img src="images/luce/atto3.webp" srcset="images/luce/atto3-800.webp 800w, images/luce/atto3.webp 1800w" sizes="100vw" alt="" style="--fuoco: 55% 60%" loading="lazy" decoding="async"></div><div class="testo"><h3>ravioli</h3><p>Terzo atto. Sfoglia tirata a mano, zucca al forno, burro nocciola e salvia.<span class="allergeni">Contiene glutine, uova e latte</span></p></div></div></li>
+<li class="atto"><div class="palco"><div class="luce"><img src="images/luce/atto4.webp" srcset="images/luce/atto4-800.webp 800w, images/luce/atto4.webp 1800w" sizes="100vw" alt="" style="--fuoco: 50% 60%" loading="lazy" decoding="async"></div><div class="testo"><h3>guancia</h3><p>Quarto atto. Brasata a lungo nel suo fondo, con crema di sedano rapa.<span class="allergeni">Contiene latte, sedano e solfiti</span></p></div></div></li>
+<li class="atto"><div class="palco"><div class="luce"><img src="images/luce/atto5.webp" srcset="images/luce/atto5-800.webp 800w, images/luce/atto5.webp 1800w" sizes="100vw" alt="" style="--fuoco: 50% 50%" loading="lazy" decoding="async"></div><div class="testo"><h3>tiramisù</h3><p>Quinto atto. Montato al momento, con cacao amaro.<span class="allergeni">Contiene glutine, uova e latte</span></p></div></div></li>
+</ol><!-- fine atti -->
   <div class="epilogo">
     <p>Menu di esempio, fotografie illustrative.</p>
-    <a class="azione" href="prenotazioni.html">Prenota la degustazione</a>
+    <a class="azione" href="prenotazioni.html?esperienza=degustazione">Prenota la degustazione</a>
   </div>
 </section>
 </main>
 
 <footer class="fondo" data-tono-sezione="scuro">
   <div class="griglia">
-    <address data-recapiti></address>
-    <div class="orario" data-orari></div>
+    <address data-recapiti><strong>Via di Esempio 12, Milano</strong><a href="tel:+390000000000">+39 000 000 0000</a><a href="mailto:info@example.com">info@example.com</a></address>
+    <div class="orario" data-orari><p><span>Martedì–sabato</span> <span>19:30–23:00</span></p><p><span>domenica</span> <span>12:30–15:00</span></p><p><span>lunedì</span> <span>chiuso</span></p></div>
     <nav aria-label="Piè di pagina">
       <a href="index.html">Home</a>
       <a href="menu.html" aria-current="page">La carta</a>

@@ -1,3 +1,11 @@
+/* Caratteri salvati nel sito, nessuna richiesta esterna. Licenza SIL Open Font: testi in font/ */
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../font/hanken-grotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400 600; font-display: swap; src: url("../font/hanken-grotesk-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Rosarivo"; font-style: normal; font-weight: 400; font-display: swap; src: url("../font/rosarivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Rosarivo"; font-style: normal; font-weight: 400; font-display: swap; src: url("../font/rosarivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Rosarivo"; font-style: italic; font-weight: 400; font-display: swap; src: url("../font/rosarivo-corsivo-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Rosarivo"; font-style: italic; font-weight: 400; font-display: swap; src: url("../font/rosarivo-corsivo-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
 /* ATELIER · Sotto la lampada
    La luce è il gesto del sito: le immagini emergono dal buio, ciò che si sceglie si accende.
    Usato da tutte le pagine del sito. */
@@ -410,7 +418,7 @@ html:not(.giu) .tabs { top: var(--testata); }
 .prenota .posto { grid-column: 8 / 13; position: sticky; top: 0; height: 100vh; margin-top: calc(var(--testata) * -1); color: var(--avorio); }
 .posto .luce { height: 100%; }
 .posto .luce::before { content: ""; position: absolute; inset: 36% 0 0; z-index: 1; background: linear-gradient(transparent, #0c0b0ae6); }
-.posto figcaption { position: absolute; z-index: 1; left: clamp(1.25rem, 1.85vw, 3rem); right: clamp(1.25rem, 1.85vw, 3rem); bottom: 6.2rem; font: 400 clamp(1.7rem, 2vw, 3.2rem)/1.2 var(--titoli); text-wrap: balance; }
+.posto figcaption { position: absolute; z-index: 1; left: clamp(1.25rem, 1.85vw, 3rem); right: clamp(1.25rem, 1.85vw, 3rem); bottom: 6.2rem; font: 400 clamp(1.7rem, 2vw, 3.2rem)/1.42 var(--titoli); text-wrap: balance; }
 .modulo form { display: grid; grid-template-columns: 1fr 1fr; gap: 2.8rem clamp(1.5rem, 2.31vw, 3.5rem); margin-top: clamp(2.5rem, 3.46vw, 5rem); }
 .modulo fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .modulo .tutto, .modulo fieldset { grid-column: 1 / -1; }
@@ -433,6 +441,17 @@ html:not(.giu) .tabs { top: var(--testata); }
 .modulo form .azione { justify-self: start; }
 .stato { font: 400 clamp(1.3rem, 1.31vw, 1.9rem)/1.35 var(--titoli); min-height: 2.7em; }
 .modulo .nota { color: var(--terra); max-width: 30rem; }
+.modulo [hidden] { display: none; }
+.riepilogo { margin-top: clamp(2.5rem, 3.46vw, 5rem); }
+.riepilogo h2 { font-size: clamp(1.9rem, 2.08vw, 3.1rem); }
+.riepilogo :is(h2, .passaggio):focus { outline: 0; }
+.riepilogo dl { margin: 1.3rem 0 2.2rem; }
+.riepilogo dl div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); align-items: baseline; padding-block: .8rem; border-bottom: 1px solid #1b191626; }
+.riepilogo dt { font-weight: 500; }
+.riepilogo dd { margin: 0; font: 400 1.55rem/1.3 var(--titoli); white-space: pre-line; overflow-wrap: anywhere; }
+.riepilogo small { display: block; padding-top: .2rem; font: 400 1rem/1.4 var(--testo); color: var(--terra); }
+.passaggio { max-width: 32rem; }
+.riepilogo .azioni { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.2rem; margin-top: 1.8rem; }
 
 .prima-di { background: var(--sabbia); overflow: clip; }
 .prima-di .luce { grid-column: 6 / 13; grid-row: 1 / 4; height: min(38.5vw, 77.28vh); }
@@ -804,3 +823,67 @@ main { overflow-x: clip; }
 }
 /* Al tocco il passaggio del mouse resta "incollato": gli altri piatti non si attenuano */
 @media (hover: none) { .elenco:has(.piatto:hover) .piatto:not(:hover) { opacity: 1; } }
+
+/* LA CARTA, allergeni: una riga sotto ogni piatto e il filtro "Evito" sotto l'indice */
+.piatto .allergeni { font-size: .94rem; }
+.atto .allergeni { display: block; padding-top: .35rem; }
+.da-evitare :is(strong, h3) { text-decoration: line-through; text-decoration-thickness: 1px; }
+.piatto[aria-pressed] .allergeni { transition: color .4s; }
+.da-evitare .piatto .allergeni { color: #8d3a20; font-weight: 600; }
+#dolci .da-evitare .piatto .allergeni { color: #7d3019; }
+#secondi .da-evitare .piatto .allergeni { color: #e9ab92; }
+.atto.da-evitare .allergeni { font-weight: 600; }
+.evito { padding: 1.5rem var(--lato) 0; }
+.evito summary { display: flex; width: fit-content; min-height: max(2.75rem, 44px); align-items: center; cursor: pointer; list-style: none; font-weight: 500; }
+.evito summary::-webkit-details-marker { display: none; }
+.evito summary span { padding-block: .35rem; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; }
+.evito summary:hover span { animation: ridisegna .9s var(--lenta); }
+.evito summary::after { content: "+"; padding-left: .7rem; font: 400 1.5rem/1 var(--titoli); }
+.evito[open] summary::after { content: "\2212"; }
+.evito fieldset { display: flex; flex-wrap: wrap; gap: 0 clamp(1.2rem, 1.9vw, 2.4rem); min-width: 0; margin: 0; padding: .9rem 0 .5rem; border: 0; }
+.evito legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.evito label { position: relative; display: grid; place-items: center; min-height: max(2.9rem, 44px); min-width: 44px; cursor: pointer; font: 400 1.5rem/1 var(--titoli); }
+.evito label { background: linear-gradient(currentColor, currentColor) 0 calc(100% - .35rem) / 0 1px no-repeat; transition: background-size .6s var(--lenta), color .4s; }
+.evito label:hover, .evito label:has(:checked) { background-size: 100% 1px; }
+.evito label:has(:checked) { color: var(--oliva); }
+.evito label:has(:focus-visible) { outline: 2px solid var(--carbone); outline-offset: 2px; }
+.evito input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.evito .esito { max-width: 44rem; }
+.evito .filo { margin-top: .5rem; }
+.evito .filo[hidden] { display: none; }
+.evito .nota { padding-top: .5rem; color: var(--terra); font-size: .94rem; }
+@media (max-width: 900px) {
+  .evito { padding-top: .8rem; }
+  .evito label { font-size: 1.3rem; }
+  .evito + #antipasti { padding-top: 1.2rem; }
+  .piatto .allergeni, .evito .nota { font-size: max(13px, .88rem); }
+}
+
+/* Pagina 404: il tavolo vuoto a tutto schermo */
+.smarrita .luce { height: 100svh; min-height: 36rem; }
+.smarrita .testo { top: calc(var(--testata) + clamp(2rem, 9svh, 7rem)); }
+.smarrita h1 { font-size: max(2.5rem, 4.4 * var(--u)); margin-bottom: 1.4rem; }
+.smarrita .testo p { max-width: 22rem; margin-bottom: 2rem; text-wrap: balance; }
+.smarrita .testo .vie { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; max-width: none; margin: 0; }
+.smarrita .filo { position: relative; }
+.smarrita .filo::after { content: ""; position: absolute; inset: -.5rem 0; }
+@media (max-width: 900px) {
+  .smarrita { display: flex; flex-direction: column; min-height: 100svh; }
+  .smarrita .testo { order: -1; top: 0; padding-top: calc(var(--testata) + min(3rem, 5svh)); }
+  .smarrita h1 { font-size: clamp(2.1rem, 8.8vw, 4.4rem); }
+  .smarrita .luce { flex: 1 0 96vw; height: auto; min-height: 0; }
+  .smarrita .luce img { position: absolute; inset: 0; }
+}
+
+/* Prenotazioni: gruppi oltre 8 e occasione */
+.gruppo { max-width: 30rem; padding-top: 1.6rem; }
+.gruppo label { display: block; max-width: 11rem; }
+.gruppo .nota, .modulo #d-occasione:not(:empty) { padding-top: .7rem; }
+.scelte.occasione label { font-size: clamp(1.6rem, 1.7vw, 2.5rem); }
+@media (max-width: 600px) {
+  .scelte.ospiti label:last-child { grid-column: 1 / -1; justify-self: start; }
+  .scelte.occasione { gap: .2rem 1.5rem; }
+}
+
+/* frasi grandi su più righe: le lettere che scendono non toccano la riga sotto */
+.testo h2 { line-height: 1.22; }

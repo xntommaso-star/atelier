@@ -7,14 +7,11 @@
 <meta name="description" content="Modulo dimostrativo di prenotazione di ATELIER.">
 <meta name="theme-color" content="#0c0b0a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230c0b0a' d='M0 0h32v32H0z'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-size='23' text-anchor='middle' fill='%23f2ede3'%3EA%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&family=Rosarivo:ital@0;1&display=swap" rel="stylesheet">
 <style>@view-transition { navigation: auto; }</style>
-<link rel="stylesheet" href="css/atelier.css?v=34">
+<link rel="stylesheet" href="css/atelier.css?v=39">
 <link rel="preload" as="image" type="image/webp" href="images/luce/posto.webp" imagesrcset="images/luce/posto-800.webp 800w, images/luce/posto-1200.webp 1200w, images/luce/posto.webp 1600w" imagesizes="(max-width: 900px) 100vw, 42vw">
 <script src="js/data.js" defer></script>
-<script src="js/atelier.js?v=6" defer></script>
+<script src="js/atelier.js?v=11" defer></script>
 </head>
 <body>
 <a class="salta" href="#contenuto">Vai al contenuto</a>
@@ -42,16 +39,45 @@
     <h1>Il vostro tavolo</h1>
     <p class="nota">Modulo dimostrativo: nessuna prenotazione viene inviata.</p>
     <form method="dialog">
+      <fieldset aria-describedby="d-esperienza">
+        <legend>Esperienza</legend>
+        <div class="scelte">
+          <label><input type="radio" name="esperienza" value="carta" checked>Alla carta</label>
+          <label><input type="radio" name="esperienza" value="degustazione">Degustazione</label>
+        </div>
+        <p class="nota" id="d-esperienza"><span data-per="carta">Scegliete i piatti al tavolo.</span><span data-per="degustazione" data-atti-prezzo hidden></span></p>
+      </fieldset>
       <label class="tutto data"><span class="campo">Data</span><input type="date" name="data" required aria-describedby="e-data"><span class="errore" id="e-data"></span></label>
       <fieldset aria-describedby="e-ora"><legend>Ora</legend><div class="scelte ore" aria-live="polite"></div><span class="errore" id="e-ora"></span></fieldset>
-      <fieldset><legend>Ospiti</legend><div class="scelte ospiti"></div></fieldset>
+      <fieldset><legend>Ospiti</legend><div class="scelte ospiti"></div>
+        <div class="gruppo" hidden><label><span class="campo">Quanti sarete?</span><input name="gruppo" inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="e-gruppo d-gruppo"></label><span class="errore" id="e-gruppo"></span>
+          <p class="nota" id="d-gruppo">Da 9 persone in su prepariamo la sala apposta: la conferma arriverebbe per telefono.</p></div></fieldset>
+      <fieldset aria-describedby="d-occasione"><legend>Festeggiate qualcosa? (facoltativo)</legend>
+        <div class="scelte occasione">
+          <label><input type="radio" name="occasione" value="" checked>No</label>
+          <label><input type="radio" name="occasione" value="Compleanno">Compleanno</label>
+          <label><input type="radio" name="occasione" value="Anniversario">Anniversario</label>
+          <label><input type="radio" name="occasione" value="Lavoro">Lavoro</label>
+          <label><input type="radio" name="occasione" value="Altra occasione">Altro</label>
+        </div>
+        <p class="nota" id="d-occasione" aria-live="polite"></p></fieldset>
       <div class="tutto"><label><span class="campo">Nome</span><input name="nome" autocomplete="name" required aria-describedby="e-nome"><span class="errore" id="e-nome"></span></label></div>
       <label><span class="campo">Email</span><input name="email" type="email" autocomplete="email" required aria-describedby="e-email"><span class="errore" id="e-email"></span></label>
       <label><span class="campo">Telefono</span><input name="telefono" type="tel" autocomplete="tel" required aria-describedby="e-telefono"><span class="errore" id="e-telefono"></span></label>
       <label class="tutto"><span class="campo">Richieste (facoltativo)</span><textarea name="note" rows="2"></textarea></label>
-      <button class="azione tutto">Verifica richiesta</button>
+      <button class="azione tutto">Vai al riepilogo</button>
       <p class="stato tutto" role="status"></p>
     </form>
+    <section class="riepilogo" aria-labelledby="t-riepilogo" hidden>
+      <h2 id="t-riepilogo" tabindex="-1">Controllate i dettagli</h2>
+      <dl></dl>
+      <p class="passaggio" tabindex="-1">Ultimo passaggio: se è tutto corretto, concludete la prova. È una demo, quindi la richiesta non parte e il tavolo non viene prenotato.</p>
+      <div class="azioni">
+        <button class="azione concludi" type="button">Concludi la prova</button>
+        <a class="azione uscita" href="index.html" hidden>Torna alla Home</a>
+        <button class="filo modifica" type="button">Modifica i dati</button>
+      </div>
+    </section>
     <noscript><p>Per usare il modulo attivate JavaScript.</p></noscript>
   </div>
   <figure class="posto">
